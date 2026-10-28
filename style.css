@@ -1,0 +1,78 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #98764D;
+
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 24px;
+    background-color: #1a2238;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.judul h1 {
+    margin: 0;
+    font-size: 24px;
+    color: white;
+}
+
+.judul p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #e8a54b;          /* warna oranye subjudul */
+    text-transform: uppercase;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 8px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.audio-btn {
+    background: transparent;
+    color: #e8a54b;
+    border: 1px solid #e8a54b;
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
