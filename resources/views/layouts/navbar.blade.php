@@ -50,6 +50,7 @@
         background: var(--bg);
         border-bottom: 1px solid #1c1e2a;
         font-family: 'Inter', sans-serif;
+
     }
 
     /* Pita garis polisi */
@@ -60,12 +61,12 @@
     }
 
     .dc-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 14px 20px;
+        max-width: none;
+        margin: 0;
+        padding: 14px 24px;
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 24px;
     }
 
@@ -82,7 +83,7 @@
         display: grid;
         place-items: center;
         border: 1px solid #3a3d4d;
-        border-radius: 8px;
+        border-radius: 12px;
         color: var(--gold);
         background: #11121a;
 
@@ -125,6 +126,7 @@
     .dc-menu {
         display: flex;
         gap: 30px;
+        margin-left: auto;
     }
 
     .dc-menu a {
