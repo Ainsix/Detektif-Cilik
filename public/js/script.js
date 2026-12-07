@@ -164,3 +164,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 });
+
+/* ===== Quest Board ===== */
+(function () {
+  var filters = document.getElementById('qbFilters');
+  if (!filters) return; // bukan halaman quest board
+
+  var notes = document.querySelectorAll('.qb-note');
+  var buttons = filters.querySelectorAll('button');
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      buttons.forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+
+      notes.forEach(function (n) {
+        n.classList.toggle('hide', b.dataset.f !== 'all' && n.dataset.c !== b.dataset.f);
+      });
+    });
+  });
+})();

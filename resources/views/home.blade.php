@@ -40,7 +40,7 @@
 
                 {{-- [LINK] Dua tombol aksi. Ganti href="#" dengan route() nanti --}}
                 <div class="kdc-actions">
-                    <a href="#" class="kdc-btn kdc-btn-dark"> Buka Berkas Misi</a>
+                    <a href="{{ route('cases.index') }}" class="kdc-btn kdc-btn-dark"> Buka Berkas Misi</a>
                     <a href="#" class="kdc-btn kdc-btn-red"> Buat Kartu Detektif</a>
                 </div>
             </div>
@@ -59,7 +59,6 @@
         </section>
     </div>
 
-    @include('partials.arsip-misi')
     @include('partials.papan-bukti')
     @include('partials.mesin-sandi')
 @endsection

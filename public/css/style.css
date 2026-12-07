@@ -1038,3 +1038,332 @@ details[open] > summary > .pb-arrow {
         font-size: 1.6rem;
     }
 }
+
+/* ==========================================================================
+   QUEST BOARD
+   ========================================================================== */
+
+.qb {
+  --frame: #4a3320;
+  --frame-dark: #2f2012;
+  --board: #8a6a48;
+  --board-dark: #6f5236;
+  --paper: #ecdcb4;
+  --ink: #1d1710;
+  --red: #b02a2a;
+  --gold: #e0a93c;
+
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 14px 40px;
+  font-family: "Courier New", ui-monospace, monospace;
+  color: #fff;
+}
+
+.qb * {
+  box-sizing: border-box;
+}
+
+
+/* ---------- Header & Filter ---------- */
+
+.qb-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.qb-top small {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.qb-top h1 {
+  margin: 2px 0 0;
+  font: 700 26px Georgia, serif;
+}
+
+.qb-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qb-filters button {
+  background: #14151d;
+  color: #fff;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font: 700 12px "Courier New", monospace;
+  cursor: pointer;
+}
+
+.qb-filters button.on {
+  background: var(--gold);
+  color: #1a1206;
+  border-color: var(--gold);
+}
+
+/* ---------- Bingkai Papan ---------- */
+
+.qb-frame {
+  position: relative;
+  padding: 34px;
+  background: var(--frame);
+  border-radius: 6px;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.67),
+    inset 0 0 0 3px var(--frame-dark);
+}
+
+.qb-frame::before,
+.qb-frame::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 14px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--frame-dark) 0 14px,
+    transparent 14px 30px
+  );
+}
+
+.qb-frame::before {
+  top: 9px;
+}
+
+.qb-frame::after {
+  bottom: 9px;
+}
+
+.qb-plaque {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  padding: 8px 26px;
+  background: #a78358;
+  color: #3a2713;
+  border: 3px solid var(--frame-dark);
+  border-radius: 8px;
+  box-shadow: 0 4px 0 var(--frame-dark);
+  font: 700 14px system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+
+/* ---------- Papan ---------- */
+
+.qb-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+  gap: 34px 26px;
+  min-height: 360px;
+  padding: 44px 26px 30px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--board) 0 6px,
+    var(--board-dark) 6px 7px
+  );
+  border: 4px solid var(--frame-dark);
+  border-radius: 4px;
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------- Kertas Kasus ---------- */
+
+.qb-note {
+  position: relative;
+  padding: 24px 18px 16px;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    rgba(0, 0, 0, 0.04) 3px 4px
+  );
+  color: var(--ink);
+  box-shadow: 3px 6px 10px rgba(0, 0, 0, 0.4);
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.2s;
+}
+
+.qb-note:nth-child(3n + 1) {
+  --r: -2deg;
+}
+
+.qb-note:nth-child(3n + 2) {
+  --r: 1.5deg;
+}
+
+.qb-note:nth-child(3n) {
+  --r: -1deg;
+}
+
+.qb-note:hover {
+  z-index: 2;
+  transform: rotate(0) translateY(-6px) scale(1.02);
+}
+
+.qb-note.done {
+  opacity: 0.92;
+}
+
+.qb-note.hide {
+  display: none;
+}
+
+.qb-note h2 {
+  margin: 0 0 8px;
+  font: 700 19px Georgia, serif;
+}
+
+.qb-note p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* ---------- Paku ---------- */
+
+.qb-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 35% 30%, #ff8a8a, var(--red) 60%, #660000);
+  border-radius: 50%;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------- Info Kasus (nomor & level) ---------- */
+
+.qb-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.qb-meta .k {
+  color: var(--red);
+}
+
+.qb-meta .l {
+  padding: 2px 7px;
+  background: #d8d2c0;
+  border: 1px solid #bbb;
+}
+
+
+/* ---------- Stempel Terpecahkan ---------- */
+
+.qb-stamp {
+  position: absolute;
+  top: 46px;
+  right: 10px;
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--red);
+  border: 2px solid var(--red);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  transform: rotate(-8deg);
+}
+
+
+/* ---------- Tombol Periksa ---------- */
+
+.qb-btn {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #1f1710;
+  color: var(--gold);
+  border-radius: 3px;
+  text-align: center;
+  text-decoration: none;
+  font: 700 12px "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.qb-btn:hover {
+  background: #33261a;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .qb-frame {
+    padding: 26px 14px;
+  }
+
+  .qb-board {
+    padding: 40px 14px 24px;
+  }
+}
+
+/* ---------- Penyesuaian agar serasi dengan tema situs ---------- */
+
+.qb {
+  --gold: #d9a441;
+  font-family: 'Courier Prime', monospace;
+  padding: 40px 36px 70px;
+  max-width: none;
+}
+
+.qb-top {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #1c1e2a;
+  margin-bottom: 40px;
+}
+
+.qb-top h1,
+.qb-note h2 {
+  font-family: 'Special Elite', monospace;
+}
+
+.qb-top h1 {
+  font-size: 2.3rem;
+  color: #f3f4f6;
+}
+
+.qb-filters button {
+  font-family: 'Courier Prime', monospace;
+  background: #11121a;
+  border-color: #2a2d3b;
+  padding: 10px 18px;
+}
+
+.qb-filters button:hover {
+  border-color: var(--gold);
+}
+
+.qb-btn,
+.qb-meta {
+  font-family: 'Courier Prime', monospace;
+}
+
+.qb-stamp {
+  font-family: 'Special Elite', monospace;
+}
+
+@media (max-width: 640px) {
+  .qb {
+    padding: 30px 18px;
+  }
+}
