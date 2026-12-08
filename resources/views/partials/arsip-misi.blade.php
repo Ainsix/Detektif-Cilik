@@ -74,7 +74,7 @@
 
                 {{-- [LINK] Tombol aksi. Ganti '#' dengan route(), misalnya
                      route('misi.show', $c['no']) setelah halaman detail dibuat --}}
-                <a href="#" class="arsip-btn">🔍 PERIKSA &amp; TEBAK PELAKU</a>
+                <a href="#" class="arsip-btn">PERIKSA &amp; TEBAK PELAKU</a>
             </article>
         @endforeach
     </div>

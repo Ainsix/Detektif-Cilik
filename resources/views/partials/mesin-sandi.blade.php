@@ -18,7 +18,7 @@
         <div class="ms-panel ms-gold">
             <div class="ms-panel-top">
                 {{-- [TEKS] Judul panel + ikon (emoji sementara, ganti SVG kalau mau) --}}
-                <h3>🔒 1. Sandikan Pesan Rahasia</h3>
+                <h3>1. Sandikan Pesan Rahasia</h3>
                 {{-- [TEKS] Label arah konversi --}}
                 <span class="ms-dir">TEKS → ANGKA</span>
             </div>
@@ -41,7 +41,7 @@
         <div class="ms-panel ms-purple">
             <div class="ms-panel-top">
                 {{-- [TEKS] Judul panel + ikon --}}
-                <h3>🗝️ 2. Pecahkan Kode Angka</h3>
+                <h3> 2. Pecahkan Kode Angka</h3>
                 <span class="ms-dir">ANGKA → TEKS</span>
             </div>
 

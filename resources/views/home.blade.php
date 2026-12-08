@@ -33,7 +33,9 @@
 
                 {{-- [TEKS] Kotak catatan UV. Isi rahasia baru terlihat saat Senter UV NYALA --}}
                 <div class="kdc-note">
-                    <strong class="kdc-red">👁 CATATAN TINTA TAK TERLIHAT:</strong>
+                    <strong class="kdc-red">
+                        <> CATATAN TINTA TAK TERLIHAT:
+                    </strong>
                     Nyalakan Senter UV di pojok kanan atas untuk membaca pesan rahasia ini:
                     <span class="kdc-secret">[PESAN RAHASIA DUMMY: kode sandi markas 1234]</span>
                 </div>

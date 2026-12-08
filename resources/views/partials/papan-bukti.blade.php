@@ -19,7 +19,7 @@
                             'lokasi' => 'DAPUR',
                             'judul' => 'Remah Kue Cokelat',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '🍪',
+                            'icon' => '',
                             'laporan' => 'Laporan lab dummy: remah kue masih segar, jatuh sekitar 1 jam lalu.',
                         ],
                         [
@@ -27,14 +27,14 @@
                             'lokasi' => 'LANTAI',
                             'judul' => 'Jejak Kaki Kucing',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '🐾',
+                            'icon' => '',
                         ],
                         [
                             'kode' => '#A-03',
                             'lokasi' => 'SUDUT KURSI',
                             'judul' => 'Bulu Oranye Halus',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '🪶',
+                            'icon' => '',
                         ],
                     ],
                 ],
@@ -47,7 +47,7 @@
                             'lokasi' => 'HALAMAN',
                             'judul' => 'Bukti Dummy',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '🔎',
+                            'icon' => '',
                         ],
                     ],
                 ],
@@ -65,14 +65,14 @@
                             'lokasi' => 'RAK SEPATU',
                             'judul' => 'Kertas Bungkus Permen',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '🍬',
+                            'icon' => '',
                         ],
                         [
                             'kode' => '#B-05',
                             'lokasi' => 'KELAS',
                             'judul' => 'Sepatu Kiri Ukuran 34',
                             'desc' => 'Deskripsi dummy bukti.',
-                            'icon' => '👟',
+                            'icon' => '',
                         ],
                     ],
                 ],
@@ -90,7 +90,7 @@
                             'lokasi' => 'TERENKRIPSI',
                             'judul' => 'Catatan Sandi Angka',
                             'desc' => 'Tertulis kode: 15-25-5-14',
-                            'icon' => '🔐',
+                            'icon' => '',
                         ],
                     ],
                 ],
@@ -174,7 +174,7 @@
                                     {{-- [TEKS] Deskripsi singkat --}}
                                     <p class="pb-card-desc">{{ $b['desc'] }}</p>
 
-                                    <span class="pb-open">🔍 BACA LAPORAN</span>
+                                    <span class="pb-open"> BACA LAPORAN</span>
                                 </article>
                             @endforeach
                         </div>
@@ -196,4 +196,3 @@
         </div>
     </div>
 </section>
-
