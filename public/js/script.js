@@ -184,3 +184,157 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+/* ===== Troll Quest ===== */
+document.addEventListener('DOMContentLoaded', function () {
+  var root = document.getElementById('tq');
+  var L = window.TQ_LEVEL;
+  if (!root || !L) return; // bukan halaman level
+
+  var triesEl = document.getElementById('tqTries');
+  var toast = document.getElementById('tqToast');
+  var clueList = document.getElementById('tqClues');
+  var modal = document.getElementById('tqModal');
+
+  var clues = {};
+  var tries = 0;
+  var hintNo = 0;
+  var over = false;
+  var drag = null;
+  var toastTimer;
+
+  function pick(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  /* ---------- Pesan ---------- */
+  function show(icon, text, kind, zoneEl) {
+    toast.innerHTML = '<span class="tq-toast-icon"></span><span class="tq-toast-text"></span>';
+    toast.firstChild.textContent = icon;
+    toast.lastChild.textContent = text;
+    toast.className = 'tq-toast show ' + kind;
+
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 6000);
+
+    if (kind === 'troll' && zoneEl) {
+      zoneEl.classList.remove('shake');
+      void zoneEl.offsetWidth; // restart animasi
+      zoneEl.classList.add('shake');
+    }
+  }
+
+  function addClue(c) {
+    clues[c.id] = true;
+    var empty = clueList.querySelector('.empty');
+    if (empty) empty.remove();
+
+    var li = document.createElement('li');
+    li.textContent = c.text;
+    clueList.appendChild(li);
+  }
+
+  function win() {
+    over = true;
+    document.getElementById('tqWinTitle').textContent = L.win.title;
+    document.getElementById('tqWinText').textContent = L.win.text;
+    document.getElementById('tqWinLesson').textContent = L.win.lesson;
+    modal.hidden = false;
+  }
+
+  /* ---------- Logika interaksi ---------- */
+  function play(item, zone, zoneEl) {
+    tries++;
+    triesEl.textContent = tries;
+
+    var rule = L.rules.find(function (r) {
+      return [].concat(r.item).indexOf(item) > -1 && r.zone === zone;
+    });
+
+    if (!rule) {
+      return show('😏', pick(L.fallback), 'troll', zoneEl);
+    }
+
+    var missing = (rule.requires || []).some(function (id) {
+      return !clues[id];
+    });
+    if (missing) {
+      return show('😏', rule.need, 'troll', zoneEl);
+    }
+
+    if (rule.clue && !clues[rule.clue.id]) addClue(rule.clue);
+
+    if (rule.spawn) {
+      var spawned = root.querySelector('[data-item="' + rule.spawn + '"]');
+      if (spawned) spawned.classList.remove('hide');
+    }
+
+    if (rule.win) return win();
+
+    show('🔎', rule.say, 'info');
+  }
+
+  /* ---------- Drag and drop (mouse & sentuh) ---------- */
+  function zoneAt(x, y) {
+    var el = document.elementFromPoint(x, y);
+    return el ? el.closest('.tq-zone') : null;
+  }
+
+  function clearOver() {
+    root.querySelectorAll('.tq-zone.over').forEach(function (z) {
+      z.classList.remove('over');
+    });
+  }
+
+  function move(e) {
+    if (!drag) return;
+    drag.ghost.style.left = e.clientX - drag.dx + 'px';
+    drag.ghost.style.top = e.clientY - drag.dy + 'px';
+
+    clearOver();
+    var z = zoneAt(e.clientX, e.clientY);
+    if (z) z.classList.add('over');
+  }
+
+  function end(e, dropped) {
+    if (!drag) return;
+
+    var z = dropped ? zoneAt(e.clientX, e.clientY) : null;
+    var item = drag.el.dataset.item;
+
+    drag.ghost.remove();
+    drag.el.classList.remove('is-drag');
+    clearOver();
+    drag = null;
+
+    if (z) play(item, z.dataset.zone, z);
+  }
+
+  root.addEventListener('pointerdown', function (e) {
+    var el = e.target.closest('.tq-item');
+    if (!el || over) return;
+    e.preventDefault();
+
+    var r = el.getBoundingClientRect();
+    var ghost = el.cloneNode(true);
+    ghost.classList.add('tq-ghost');
+    ghost.style.width = r.width + 'px';
+    document.body.appendChild(ghost);
+
+    drag = { el: el, ghost: ghost, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    el.classList.add('is-drag');
+    move(e);
+  });
+
+  document.addEventListener('pointermove', move);
+  document.addEventListener('pointerup', function (e) { end(e, true); });
+  document.addEventListener('pointercancel', function (e) { end(e, false); });
+
+  /* ---------- Petunjuk ---------- */
+  document.getElementById('tqHint').addEventListener('click', function () {
+    show('💡', L.hints[hintNo % L.hints.length], 'info');
+    hintNo++;
+  });
+});
