@@ -43,11 +43,10 @@
                         'telepon' => '-',
                         'id' => '-',
                         'sekolah' => '-',
-                        'peran' => 'siswa',
                     ]);
 
-                    // Aturan pangkat: siswa = Detektif Cilik, guru = Detektif Senior
-                    $pangkat = $profil['peran'] === 'guru' ? 'DETEKTIF SENIOR' : 'DETEKTIF CILIK';
+                    // [TEKS] Pangkat tetap untuk semua pengguna
+                    $pangkat = 'DETEKTIF CILIK';
                 @endphp
 
                 <div class="kdc-profile">
@@ -102,9 +101,15 @@
                 </div>
 
                 {{-- [LINK] Dua tombol aksi. Ganti href="#" dengan route() nanti --}}
+                {{-- [LINK] Tombol aksi. Tombol merah hanya tampil kalau BELUM membuat kartu detektif --}}
                 <div class="kdc-actions">
-                    <a href="{{ route('cases.index') }}" class="kdc-btn kdc-btn-dark"> Buka Berkas Misi</a>
-                    <a href="{{ route('masuk') }}" class="kdc-btn kdc-btn-red">🪪 Buat Kartu Detektif</a>
+                    <a href="#" class="kdc-btn kdc-btn-dark">Buka Berkas Misi</a>
+
+                    {{-- session()->has('profil') = true kalau formulir sudah dikirim (sudah "login") --}}
+                    @unless (session()->has('profil'))
+                        <a href="{{ route('masuk') }}" class="kdc-btn kdc-btn-red">
+                            Buat Kartu Detektif</a>
+                    @endunless
                 </div>
             </div>
 

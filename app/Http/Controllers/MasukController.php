@@ -19,7 +19,6 @@ class MasukController extends Controller
             'nama' => 'required|string|max:60',
             'telepon' => 'required|string|max:20',
             'sekolah' => 'required|string|max:80',
-            'peran' => 'required|in:siswa,guru',
             'foto' => 'nullable|image|max:2048',   // maks 2 MB
         ]);
 

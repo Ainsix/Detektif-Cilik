@@ -33,13 +33,6 @@
                 <input type="text" name="sekolah" value="{{ old('sekolah') }}" required>
             </label>
 
-            <label>Peran (menentukan pangkat)
-                <select name="peran" required>
-                    <option value="siswa" @selected(old('peran') === 'siswa')>Siswa → Detektif Cilik</option>
-                    <option value="guru" @selected(old('peran') === 'guru')>Guru → Detektif Senior</option>
-                </select>
-            </label>
-
             {{-- [GAMBAR] Foto profil (opsional) --}}
             <label>Foto profil (opsional)
                 <input type="file" name="foto" accept="image/*">
