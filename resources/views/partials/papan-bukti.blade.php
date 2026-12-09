@@ -79,7 +79,7 @@
             ],
         ],
         'terpecahkan' => [
-            'label' => 'TIER TERPECAHKAN',
+            'label' => 'TIER SULIT',
             'misi' => [
                 [
                     'no' => '03',
@@ -119,7 +119,7 @@
             <button type="button" class="pb-chip active" data-filter="semua">Semua ({{ $totalMisi }} misi)</button>
             <button type="button" class="pb-chip" data-filter="mudah">Mudah</button>
             <button type="button" class="pb-chip" data-filter="sedang">Sedang</button>
-            <button type="button" class="pb-chip pb-chip-solved" data-filter="terpecahkan">Terpecahkan</button>
+            <button type="button" class="pb-chip pb-chip-solved" data-filter="terpecahkan">SULIT</button>
         </div>
     </div>
 

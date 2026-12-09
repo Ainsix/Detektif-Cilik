@@ -583,7 +583,7 @@ body.uv-on .kdc-secret {
 .pb-chip {
     font-family: 'Courier Prime', monospace;
     font-weight: 700;
-    background: #11121a;
+    background: #d9a441;
     color: #e5e7eb;
     border: 1px solid #2a2d3b;
     border-radius: 4px;
@@ -593,7 +593,7 @@ body.uv-on .kdc-secret {
 }
 
 .pb-chip:hover {
-    border-color: #d9a441;
+    border-color: #1a1305;
 }
 
 .pb-chip-solved {
