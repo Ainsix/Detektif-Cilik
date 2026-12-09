@@ -6,7 +6,7 @@
     <div class="kdc-wrap">
 
         {{-- [TEKS] Label tab map di pojok kiri atas --}}
-        <div class="kdc-tab">MAP ARSIP NO. KDC-2026 // RAHASIA JUNIOR</div>
+        <div class="kdc-tab">RAHASIA JUNIOR</div>
 
         <section class="kdc-paper">
 
@@ -27,13 +27,76 @@
 
                 {{-- [TEKS] Paragraf pembuka (dummy) --}}
                 <p class="kdc-desc">
-                    Ini teks dummy. Setiap misteri meninggalkan jejak. Ganti paragraf ini
-                    dengan deskripsi klub Kakak sendiri.
+                    Bantu Banjarmasin Menyelesaikan misteri dan masalah yang ada sebagai detektif cilik yang baik dan
+                    terpercaya!!
                 </p>
+                {{-- ========== DATA DUMMY PROFIL ==========
+     [DATA] Nanti ganti dengan data akun yang login, misalnya auth()->user().
+     'peran' hanya boleh 'siswa' atau 'guru'. Pangkat dihitung otomatis dari peran,
+     jadi tidak perlu diisi manual. Coba ganti 'siswa' jadi 'guru' untuk melihat bedanya. --}}
+                @php
+                    // [DATA] Ambil dari session hasil formulir. Kalau belum mengisi, pakai data kosong (dummy)
+                    $sudahMasuk = session()->has('profil');
+                    $profil = session('profil', [
+                        'nama' => 'Belum ada data',
+                        'foto' => null,
+                        'telepon' => '-',
+                        'id' => '-',
+                        'sekolah' => '-',
+                        'peran' => 'siswa',
+                    ]);
 
+                    // Aturan pangkat: siswa = Detektif Cilik, guru = Detektif Senior
+                    $pangkat = $profil['peran'] === 'guru' ? 'DETEKTIF SENIOR' : 'DETEKTIF CILIK';
+                @endphp
+
+                <div class="kdc-profile">
+                    {{-- [TEKS] Judul kecil bagian berkas --}}
+                    <div class="kdc-profile-title">// DATA DETEKTIF</div>
+
+                    <div class="kdc-profile-body">
+
+                        {{-- [GAMBAR] Foto profil. Kalau 'foto' kosong, tampil inisial nama sebagai pengganti.
+             Foto taruh di public/images/, lalu isi 'foto' => 'images/namafile.jpg' --}}
+                        <div class="kdc-avatar">
+                            @if ($profil['foto'])
+                                <img src="{{ asset($profil['foto']) }}" alt="Foto {{ $profil['nama'] }}">
+                            @else
+                                {{ strtoupper(substr($profil['nama'], 0, 1)) }}
+                            @endif
+                        </div>
+
+                        {{-- [TEKS] Kolom data. Tiap <div> = satu baris: label (dt) dan isi (dd) --}}
+                        <dl class="kdc-fields">
+                            <div class="kdc-wide">
+                                <dt>NAMA</dt>
+                                <dd>{{ $profil['nama'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>ID DETEKTIF</dt>
+                                <dd>{{ $profil['id'] }}</dd>
+                            </div>
+                            <div>
+                                <dt>NOMOR TELEPON</dt>
+                                <dd>{{ $profil['telepon'] }}</dd>
+                            </div>
+                            <div class="kdc-wide">
+                                <dt>ASAL SEKOLAH</dt>
+                                <dd>{{ $profil['sekolah'] }}</dd>
+                            </div>
+                            {{-- Pangkat tampil sebagai stempel merah, nilainya dari variabel $pangkat di atas --}}
+                            <div class="kdc-wide">
+                                <dt>PANGKAT</dt>
+                                <dd><span class="kdc-rank">{{ $pangkat }}</span></dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
                 {{-- [TEKS] Kotak catatan UV. Isi rahasia baru terlihat saat Senter UV NYALA --}}
                 <div class="kdc-note">
-                    <strong class="kdc-red">👁 CATATAN TINTA TAK TERLIHAT:</strong>
+                    <strong class="kdc-red">
+                        <> CATATAN TINTA TAK TERLIHAT:
+                    </strong>
                     Nyalakan Senter UV di pojok kanan atas untuk membaca pesan rahasia ini:
                     <span class="kdc-secret">[PESAN RAHASIA DUMMY: kode sandi markas 1234]</span>
                 </div>
@@ -41,7 +104,7 @@
                 {{-- [LINK] Dua tombol aksi. Ganti href="#" dengan route() nanti --}}
                 <div class="kdc-actions">
                     <a href="{{ route('cases.index') }}" class="kdc-btn kdc-btn-dark"> Buka Berkas Misi</a>
-                    <a href="#" class="kdc-btn kdc-btn-red"> Buat Kartu Detektif</a>
+                    <a href="{{ route('masuk') }}" class="kdc-btn kdc-btn-red">🪪 Buat Kartu Detektif</a>
                 </div>
             </div>
 
@@ -59,6 +122,4 @@
         </section>
     </div>
 
-    @include('partials.papan-bukti')
-    @include('partials.mesin-sandi')
 @endsection

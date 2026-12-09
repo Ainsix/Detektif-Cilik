@@ -7,22 +7,22 @@
         [
             'no' => '01',
             'level' => 'mudah',
-            'judul' => 'Misteri sperma luber',
-            'desc' => 'ketahuan di lab 25 ada sperma luber di lantai, punya siapakah itu',
+            'judul' => 'kabel hdmi proyektor ilang',
+            'desc' => 'Waktu memasang proyektor saat kelas, kabel hdmi tidak ditemukan CARI KABELMNYA',
             'solved' => false,
         ],
         [
             'no' => '02',
             'level' => 'sedang',
-            'judul' => 'celana awi ketinggalan di lab TA',
-            'desc' => 'Ini deskripsi dummy kasus kedua, awi lupa celananya di lab TA dan sekarang malah ilang',
+            'judul' => 'Sendal ilang depan lab 25',
+            'desc' => 'Kamu ga sengaja bawa sendal besar punya orang lain, cari tau dan kembalikan sendal itu',
             'solved' => false,
         ],
         [
             'no' => '03',
             'level' => 'terpecahkan',
             'judul' => 'spion kiri zikri ilang',
-            'desc' => 'Ini deskripsi dummy kasus ketiga, spion zikri ilang dan ada tisu sperma di dashboard nya',
+            'desc' => 'Spion kiri zikriwil ilang dan ga tau siapa yang nyruri di parkiran FKIP saat STATISTIKAAAAA',
             'solved' => true, // true = tampil stempel TERPECAHKAN
         ],
     ];
@@ -74,7 +74,7 @@
 
                 {{-- [LINK] Tombol aksi. Ganti '#' dengan route(), misalnya
                      route('misi.show', $c['no']) setelah halaman detail dibuat --}}
-                <a href="#" class="arsip-btn">🔍 PERIKSA &amp; TEBAK PELAKU</a>
+                <a href="#" class="arsip-btn">PERIKSA &amp; TEBAK PELAKU</a>
             </article>
         @endforeach
     </div>
