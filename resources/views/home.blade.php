@@ -40,13 +40,9 @@
                     $profil = session('profil', [
                         'nama' => 'Belum ada data',
                         'foto' => null,
-                        'telepon' => '-',
                         'id' => '-',
-                        'sekolah' => '-',
                     ]);
 
-                    // [TEKS] Pangkat tetap untuk semua pengguna
-                    $pangkat = 'DETEKTIF CILIK';
                 @endphp
 
                 <div class="kdc-profile">
@@ -74,20 +70,7 @@
                             <div>
                                 <dt>ID DETEKTIF</dt>
                                 <dd>{{ $profil['id'] }}</dd>
-                            </div>
-                            <div>
-                                <dt>NOMOR TELEPON</dt>
-                                <dd>{{ $profil['telepon'] }}</dd>
-                            </div>
-                            <div class="kdc-wide">
-                                <dt>ASAL SEKOLAH</dt>
-                                <dd>{{ $profil['sekolah'] }}</dd>
-                            </div>
-                            {{-- Pangkat tampil sebagai stempel merah, nilainya dari variabel $pangkat di atas --}}
-                            <div class="kdc-wide">
-                                <dt>PANGKAT</dt>
-                                <dd><span class="kdc-rank">{{ $pangkat }}</span></dd>
-                            </div>
+                            
                         </dl>
                     </div>
                 </div>
@@ -101,15 +84,9 @@
                 </div>
 
                 {{-- [LINK] Dua tombol aksi. Ganti href="#" dengan route() nanti --}}
-                {{-- [LINK] Tombol aksi. Tombol merah hanya tampil kalau BELUM membuat kartu detektif --}}
                 <div class="kdc-actions">
-                    <a href="#" class="kdc-btn kdc-btn-dark">Buka Berkas Misi</a>
-
-                    {{-- session()->has('profil') = true kalau formulir sudah dikirim (sudah "login") --}}
-                    @unless (session()->has('profil'))
-                        <a href="{{ route('masuk') }}" class="kdc-btn kdc-btn-red">
-                            Buat Kartu Detektif</a>
-                    @endunless
+                    <a href="{{ route('cases.index') }}" class="kdc-btn kdc-btn-dark"> Buka Berkas Misi</a>
+                    <a href="{{ route('masuk.form') }}" class="kdc-btn kdc-btn-red">🪪 Buat Kartu Detektif</a>
                 </div>
             </div>
 

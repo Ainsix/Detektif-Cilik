@@ -1,28 +1,31 @@
 <?php
 
-use App\Http\Controllers\CaseController;
-use App\Http\Controllers\MasukController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CaseController;
+use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\MasukController;
+use App\Http\Middleware\EnsureDetektif;
 
-// Halaman Beranda & Login Detektif
 Route::get('/', function () {
     return view('home');
-})->name('home');
+});
 
+// Login
 Route::get('/login', [CaseController::class, 'showLogin'])->name('login');
-Route::post('/login', [CaseController::class, 'processLogin'])->name('detektif.login');
-Route::get('/logout', [CaseController::class, 'logout'])->name('detektif.logout');
+Route::post('/login', [CaseController::class, 'processLogin'])->name('login.process');
 
-// Halaman Daftar Misi / Peta Level (tetap memakai /misi sesuai proyek tim)
-Route::get('/misi', [CaseController::class, 'index'])->name('cases.index');
-Route::get('/misi/{id}', [CaseController::class, 'show'])->name('cases.show');
-Route::get('/sandi', function () {
-    return view('sandi.index');
-})->name('sandi.index');
-Route::get('/bukti', function () {
-    return view('bukti.index');
-})->name('bukti.index');
+// Login Google
+Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
-Route::get('/masuk', [MasukController::class, 'form'])->name('masuk');
+// Kartu detektif
+Route::get('/masuk', [MasukController::class, 'form'])->name('masuk.form');
 Route::post('/masuk', [MasukController::class, 'simpan'])->name('masuk.simpan');
+Route::get('/kartu', [MasukController::class, 'kartu'])->name('kartu.show');
 Route::post('/keluar', [MasukController::class, 'keluar'])->name('keluar');
+
+// Game: hanya untuk yang sudah punya kartu / login
+Route::middleware(EnsureDetektif::class)->group(function () {
+    Route::get('/misi', [CaseController::class, 'index'])->name('cases.index');
+    Route::get('/misi/{id}', [CaseController::class, 'show'])->name('cases.show');
+});

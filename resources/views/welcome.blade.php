@@ -243,7 +243,6 @@
                 <div class="agent-profile">
                     <div class="agent-avatar">{{ $badgeParts[0] }}</div>
                     <div class="agent-meta">
-                        <span>{{ session('detektif_kelas') }} • {{ $badgeParts[1] }}</span>
                         <h2>{{ session('detektif_nama') }}</h2>
                     </div>
                 </div>

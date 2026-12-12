@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,22 +7,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('dialogues', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('dialogues')) {
+            Schema::create('dialogues', function (Blueprint $table) {
+                $table->integer('dialogue_id')->autoIncrement()->primary();
+                $table->integer('suspect_id');
+                $table->text('question');
+                $table->text('answer');
+                $table->integer('unlocks_clue_id')->nullable();
+
+                $table->index('suspect_id', 'fk_dialogues_suspect');
+                $table->index('unlocks_clue_id', 'fk_dialogues_clue');
+            });
+        }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('dialogues');
+        // Tidak menghapus tabel dialogues yang sudah ada.
     }
 };

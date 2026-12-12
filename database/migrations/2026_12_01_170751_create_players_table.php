@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,22 +7,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('players', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+        if (!Schema::hasTable('players')) {
+            Schema::create('players', function (Blueprint $table) {
+                $table->increments('player_id');
+                $table->string('username', 50)->unique();
+                $table->string('display_name', 100);
+                $table->string('avatar', 100)->nullable();
+                $table->string('detective_rank', 50)->default('Detektif Pemula');
+                $table->integer('xp')->default(0);
+                $table->timestamp('created_at')->useCurrent();
+            });
+        }
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('players');
+        // Tidak menghapus tabel players yang sudah ada.
     }
 };

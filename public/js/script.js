@@ -162,8 +162,59 @@ document.addEventListener('DOMContentLoaded', function () {
             msOutTeks.textContent = hasil || '...';
         });
     }
+    
+    // =========================================
+    // 6. PREVIEW FOTO KARTU DETEKTIF
+    // =========================================
 
+    const fotoInput = document.getElementById('foto');
+    const fotoPreview = document.getElementById('kpPreview');
+    const fotoIcon = document.getElementById('kpIcon');
+    const fotoHint = document.getElementById('kpHint');
+
+    if (fotoInput && fotoPreview) {
+        fotoInput.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (!file) return;
+
+            // Periksa format gambar
+            if (!file.type.startsWith('image/')) {
+                alert('Silakan pilih file gambar!');
+                this.value = '';
+                return;
+            }
+
+            // Maksimal ukuran 2 MB
+            if (file.size > 2 * 1024 * 1024) {
+                alert('Ukuran foto maksimal 2 MB!');
+                this.value = '';
+                return;
+            }
+
+            // Tampilkan foto
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                fotoPreview.src = e.target.result;
+                fotoPreview.hidden = false;
+
+                if (fotoIcon) {
+                    fotoIcon.hidden = true;
+                }
+
+                if (fotoHint) {
+                    fotoHint.textContent = 'Ganti foto';
+                }
+            };
+
+            reader.readAsDataURL(file);
+        });
+    }
 });
+
+
 
 /* ===== Quest Board ===== */
 (function () {
@@ -185,7 +236,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-/* ===== Troll Quest ===== */
 document.addEventListener('DOMContentLoaded', function () {
   var root = document.getElementById('tq');
   var L = window.TQ_LEVEL;

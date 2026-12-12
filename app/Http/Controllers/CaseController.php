@@ -20,7 +20,6 @@ class CaseController extends Controller
 
         session([
             'detektif_nama' => $request->nama_detektif,
-            'detektif_kelas' => $request->kelas ?? 'Kelas 4 SD',
             'detektif_lencana' => $request->lencana,
         ]);
 
@@ -30,7 +29,7 @@ class CaseController extends Controller
 
     public function logout()
     {
-        session()->forget(['detektif_nama', 'detektif_kelas', 'detektif_lencana']);
+        session()->forget(['detektif_nama', 'detektif_lencana']);
         return redirect()->route('login');
     }
 

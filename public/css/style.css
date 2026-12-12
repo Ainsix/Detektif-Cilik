@@ -1502,3 +1502,788 @@ Tq scene
     grid-template-columns: none;
   }
 }
+
+/* =================================
+   LOGIN
+================================= */
+
+.lg {
+  display: grid;
+  place-items: center;
+  padding: 50px 16px 80px;
+  font-family: 'Courier Prime', monospace;
+}
+
+.lg-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 56px 44px 36px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at center, #eee3c6 0%, #d9ccaa 100%);
+  border-radius: 8px;
+  color: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ---------- Hiasan kertas ---------- */
+
+.lg-tab {
+  position: absolute;
+  top: -30px;
+  left: 30px;
+  padding: 8px 20px;
+  background: #d8cba8;
+  color: #3a3328;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lg-stamp {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  color: #a52a2a;
+  border: 3px solid #a52a2a;
+  font-family: 'Special Elite', monospace;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+}
+
+.lg-title {
+  margin: 0 0 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.lg-desc {
+  margin: 0 0 24px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+
+/* ---------- Pesan error ---------- */
+
+.lg-error {
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: rgba(165, 42, 42, 0.12);
+  color: #7a1f1f;
+  border: 1px solid #a52a2a;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.lg-error ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+
+/* ---------- Formulir ---------- */
+
+.lg-label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #a52a2a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lg-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1a1a1a;
+  border: 1px solid #b3ad9e;
+  border-radius: 4px;
+  font: 1rem 'Courier Prime', monospace;
+  outline: none;
+  transition: 0.2s;
+}
+
+.lg-input:focus {
+  background: #fff;
+  border-color: #1c1612;
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.45);
+}
+
+
+/* ---------- Pilihan lencana ---------- */
+
+.lg-badges {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.lg-badge {
+  position: relative;
+  cursor: pointer;
+}
+
+.lg-badge input {
+  position: absolute;
+  opacity: 0;
+}
+
+.lg-badge-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 2px solid #b3ad9e;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.lg-badge-icon {
+  font-size: 1.8rem;
+}
+
+.lg-badge-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lg-badge:hover .lg-badge-box {
+  border-color: #d9a441;
+}
+
+.lg-badge input:checked + .lg-badge-box {
+  background: #1c1612;
+  color: #d9a441;
+  border-color: #d9a441;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1deg) scale(1.03);
+}
+
+.lg-badge input:focus-visible + .lg-badge-box {
+  outline: 3px solid #1ea7ff;
+  outline-offset: 2px;
+}
+
+
+/* ---------- Tombol & slogan ---------- */
+
+.lg-btn {
+  width: 100%;
+  margin-top: 26px;
+  padding: 16px;
+  background: #1c1612;
+  color: #d9a441;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  font: 700 0.95rem 'Courier Prime', monospace;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.lg-btn:hover {
+  transform: translateY(-2px);
+}
+
+.lg-motto {
+  margin: 20px 0 0;
+  color: #5a5446;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .lg-card {
+    padding: 50px 22px 28px;
+  }
+
+  .lg-title {
+    font-size: 1.6rem;
+  }
+
+  .lg-badges {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =================================
+   NAVBAR: NAMA PEMAIN & TOMBOL KELUAR
+================================= */
+
+.dc-user {
+  color: #d9a441;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.dc-logout-form {
+  display: inline;
+  margin: 0;
+}
+
+.dc-logout {
+  padding: 8px 14px;
+  background: #11121a;
+  color: #e5e7eb;
+  border: 1px solid #2a2d3b;
+  border-radius: 4px;
+  font: 700 0.8rem 'Courier Prime', monospace;
+  cursor: pointer;
+}
+
+.dc-logout:hover {
+  border-color: #d9a441;
+  color: #d9a441;
+}
+
+/* =================================
+   LOGIN GOOGLE
+================================= */
+
+.lg-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  background: #fff;
+  color: #1f1f1f;
+  border: 2px solid #1c1612;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  font: 700 0.95rem 'Courier Prime', monospace;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.lg-google:hover {
+  transform: translateY(-2px);
+}
+
+.lg-google svg {
+  width: 22px;
+  height: 22px;
+}
+
+.lg-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 4px;
+  color: #5a5446;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.lg-or::before,
+.lg-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #b3ad9e;
+}
+
+/* =================================
+   KARTU DETEKTIF
+================================= */
+
+.kd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding: 50px 16px 80px;
+  font-family: 'Courier Prime', monospace;
+}
+
+.kd-card {
+  width: min(360px, 100%);
+  overflow: hidden;
+  background: #0f1420;
+  border: 2px solid #d9a441;
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+}
+
+.kd-tape {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -60deg,
+    #d9a441 0 18px,
+    #0f1420 18px 36px
+  );
+}
+
+.kd-body {
+  padding: 34px 28px 36px;
+  text-align: center;
+}
+
+
+/* ---------- Foto ---------- */
+
+.kd-photo {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  background: #141a2a;
+  border: 4px solid #d9a441;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(217, 164, 65, 0.18);
+}
+
+.kd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kd-photo span {
+  font-size: 4rem;
+}
+
+
+/* ---------- Teks ---------- */
+
+.kd-name {
+  margin: 0 0 14px;
+  color: #f3f4f6;
+  font-family: 'Special Elite', monospace;
+  font-size: 2rem;
+  line-height: 1.15;
+  word-break: break-word;
+}
+
+.kd-role {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 18px;
+  color: #d9a441;
+  border: 2px solid #d9a441;
+  border-radius: 4px;
+  font-family: 'Special Elite', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 8px;
+  text-indent: 8px;
+}
+
+.kd-line {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+
+/* ---------- Tombol ---------- */
+
+.kd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.kd-btn {
+  padding: 14px 24px;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.kd-btn:hover {
+  transform: translateY(-2px);
+}
+
+.kd-btn-dark {
+  background: #d9a441;
+  color: #1a1305;
+}
+
+.kd-btn-light {
+  background: #11121a;
+  color: #e5e7eb;
+  border: 1px solid #2a2d3b;
+}
+
+/* =================================
+   FORMULIR KARTU PENDAFTARAN
+================================= */
+
+.kp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 50px 16px 80px;
+  font-family: 'Courier Prime', monospace;
+}
+
+
+/* ---------- Kartu hitam bergaris putih ---------- */
+
+.kp-card {
+  width: min(640px, 100%);
+  padding: 30px 30px 28px;
+  background: #0a0a0a;
+  border: 3px solid #e5e7eb;
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 7px #0a0a0a,
+    inset 0 0 0 9px #6b7280,
+    0 14px 34px rgba(0, 0, 0, 0.6);
+}
+
+.kp-title {
+  margin-bottom: 24px;
+  padding: 10px 20px;
+  color: #f3f4f6;
+  border: 2px solid #e5e7eb;
+  border-radius: 999px;
+  font-family: 'Special Elite', monospace;
+  font-size: 1.15rem;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+.kp-error {
+  margin: 0 0 18px;
+  padding-left: 20px;
+  color: #f87171;
+  font-size: 0.85rem;
+}
+
+
+/* ---------- Isi kartu: foto kiri, kolom kanan ---------- */
+
+.kp-body {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 26px;
+}
+
+.kp-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.kp-photo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  color: #9ca3af;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.kp-photo:hover {
+  border-color: #d9a441;
+  color: #d9a441;
+}
+
+.kp-file:focus-visible + .kp-photo {
+  outline: 3px solid #1ea7ff;
+  outline-offset: 3px;
+}
+
+.kp-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kp-photo img[hidden],
+.kp-photo-icon[hidden] {
+  display: none;
+}
+
+.kp-photo-icon {
+  font-size: 4rem;
+}
+
+.kp-photo-hint {
+  position: relative;
+  padding: 3px 10px;
+  background: rgba(10, 10, 10, 0.75);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.kp-fields {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.kp-label {
+  color: #9ca3af;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+}
+
+.kp-name {
+  width: 100%;
+  padding: 11px 18px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid #e5e7eb;
+  border-radius: 999px;
+  font: 1rem 'Courier Prime', monospace;
+  outline: none;
+  transition: 0.2s;
+}
+
+.kp-name::placeholder {
+  color: #6b7280;
+}
+
+.kp-name:focus {
+  border-color: #d9a441;
+  box-shadow: 0 0 10px rgba(217, 164, 65, 0.35);
+}
+
+
+/* ---------- Garis hiasan seperti kartu ID ---------- */
+
+.kp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.kp-lines i {
+  display: block;
+  height: 16px;
+  border: 2px solid #4b5563;
+  border-radius: 999px;
+}
+
+.kp-lines i:nth-child(1) { width: 100%; }
+.kp-lines i:nth-child(2) { width: 88%; }
+.kp-lines i:nth-child(3) { width: 100%; }
+.kp-lines i:nth-child(4) { width: 62%; }
+
+
+/* ---------- Tombol & catatan ---------- */
+
+.kp-btn {
+  width: 100%;
+  margin-top: 26px;
+  padding: 14px;
+  background: transparent;
+  color: #e5e7eb;
+  border: 2px solid #e5e7eb;
+  border-radius: 999px;
+  font: 700 0.95rem 'Courier Prime', monospace;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.kp-btn:hover {
+  background: #e5e7eb;
+  color: #0a0a0a;
+}
+
+.kp-note {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+
+.kp-photo {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.kp-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+@media (max-width: 560px) {
+  .kp-card {
+    padding: 24px 18px;
+  }
+
+  .kp-title {
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+  }
+
+  .kp-body {
+    grid-template-columns: 1fr;
+  }
+
+  .kp-photo {
+    width: 160px;
+    margin: 0 auto;
+  }
+}
+
+/* =================================
+   PROFIL DETEKTIF (BENTUK KARTU ID)
+================================= */
+
+.kdc-profile {
+  position: relative;
+  width: min(440px, 100%);
+  margin: 24px 0;
+  overflow: hidden;
+  background: #0f1420;
+  color: #e5e7eb;
+  border: 2px solid #d9a441;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  font-family: 'Courier Prime', monospace;
+}
+
+/* Pita garis polisi di atas kartu */
+.kdc-profile::before {
+  content: "";
+  display: block;
+  height: 12px;
+  background: repeating-linear-gradient(
+    -60deg,
+    #d9a441 0 18px,
+    #0f1420 18px 36px
+  );
+}
+
+/* Judul kecil "// DATA DETEKTIF" */
+.kdc-profile-title {
+  padding: 14px 22px 0;
+  color: #d9a441;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Foto kiri, data kanan */
+.kdc-profile-body {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px 22px;
+}
+
+
+/* ---------- Foto / inisial (ukuran pas foto ID) ---------- */
+
+.kdc-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 104px;
+  width: 104px;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #141a2a;
+  color: #d9a441;
+  border: 3px solid #d9a441;
+  border-radius: 8px;
+  font-family: 'Special Elite', monospace;
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.kdc-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ---------- Kolom data (dl) ---------- */
+
+.kdc-fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  min-width: 0;
+  margin: 0;
+}
+
+.kdc-fields .kdc-wide {
+  grid-column: 1 / -1;
+}
+
+.kdc-fields dt {
+  margin: 0 0 3px;
+  color: #9ca3af;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.kdc-fields dd {
+  margin: 0;
+  color: #f3f4f6;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  word-break: break-word;
+}
+
+/* Nama memakai font mesin tik, ID berwarna emas */
+.kdc-fields .kdc-wide dd {
+  font-family: 'Special Elite', monospace;
+  font-size: 1.25rem;
+}
+
+.kdc-fields div:not(.kdc-wide) dd {
+  color: #d9a441;
+}
+
+
+/* ---------- Layar kecil ---------- */
+
+@media (max-width: 420px) {
+  .kdc-profile-body {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .kdc-fields {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+}

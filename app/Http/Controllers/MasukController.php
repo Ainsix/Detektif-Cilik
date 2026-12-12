@@ -34,17 +34,13 @@ class MasukController extends Controller
         session(['profil' => [
             'nama' => $data['nama'],
             'foto' => $foto,
-            'telepon' => $data['telepon'],
             // ID dibuat otomatis (dummy), misalnya KDC-2026-042
             'id' => 'KDC-'.date('Y').'-'.str_pad(random_int(1, 999), 3, '0', STR_PAD_LEFT),
-            'sekolah' => $data['sekolah'],
-            'peran' => $data['peran'],
         ]]);
 
         // Supaya halaman peta level (file yang Kakak kirim) ikut terisi
         session([
             'detektif_nama' => $data['nama'],
-            'detektif_kelas' => $data['sekolah'],
         ]);
 
         return redirect('/');
@@ -53,7 +49,7 @@ class MasukController extends Controller
     // Log out: hapus data session
     public function keluar()
     {
-        session()->forget(['profil', 'detektif_nama', 'detektif_kelas']);
+        session()->forget(['profil', 'detektif_nama']);
 
         return redirect('/');
     }
