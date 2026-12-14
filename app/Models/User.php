@@ -21,7 +21,14 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'google_id',
+        'avatar',
     ];
+
+    public function card()
+    {
+        return $this->hasOne(\App\Models\DetectiveCard::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.

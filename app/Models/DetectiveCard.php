@@ -14,18 +14,18 @@ class DetectiveCard extends Model
     }
 
     /**
-     * Salin kartu ke session. Kunci lama (telepon, id, sekolah, peran)
-     * dibiarkan kosong supaya halaman lain yang masih membacanya tidak error.
+     * Salin kartu ke session dengan struktur yang sama seperti sebelumnya.
      */
     public function toSession(): void
     {
         session([
             'profil' => [
-                'nama'    => $this->nama,
-                'foto'    => $this->foto,
+                'nama' => $this->nama,
+                'foto' => $this->foto,
+                // ID kartu dibuat dari nomor kartu, jadi selalu sama untuk pemain yang sama
+                'id'   => 'KDC-'.$this->created_at->format('Y').'-'.str_pad($this->id, 3, '0', STR_PAD_LEFT),
             ],
-            'detektif_nama'   => $this->nama,
-            'detektif_avatar' => $this->user->avatar,
+            'detektif_nama' => $this->nama,
         ]);
     }
 }
