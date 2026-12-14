@@ -1,5 +1,6 @@
 (() => {
     const L = window.LEVEL;
+    if (!L) return;
     const $ = (s) => document.querySelector(s);
     const stage = $("#stage"),
         sayBox = $("#say"),
@@ -220,3 +221,35 @@
     renderBag();
     talk(L.intro || "");
 })();
+
+
+// ---------- Senter UV (aktif di semua halaman) ----------
+document.addEventListener('DOMContentLoaded', function () {
+    var tombol = document.querySelector('.dc-uv');
+    if (!tombol) return;
+
+    // Pulihkan status terakhir supaya tetap menyala saat pindah halaman
+    var nyala = false;
+    try {
+        nyala = localStorage.getItem('uv') === '1';
+    } catch (e) {}
+
+    function terapkan() {
+        document.body.classList.toggle('uv-on', nyala);
+        tombol.classList.toggle('on', nyala);
+        tombol.setAttribute('aria-pressed', nyala ? 'true' : 'false');
+
+        var status = document.getElementById('uvState');
+        if (status) {
+            status.textContent = nyala ? 'NYALA' : 'MATI';
+        }
+    }
+
+    tombol.addEventListener('click', function () {
+        nyala = !nyala;
+        terapkan();
+        try {
+            localStorage.setItem('uv', nyala ? '1' : '0');
+        } catch (e) {}
+    });
+});

@@ -33,50 +33,7 @@
                     Bantu Banjarmasin Menyelesaikan misteri dan masalah yang ada sebagai detektif cilik yang baik dan
                     terpercaya!!
                 </p>
-                {{-- ========== DATA DUMMY PROFIL ==========
-     [DATA] Nanti ganti dengan data akun yang login, misalnya auth()->user().
-     'peran' hanya boleh 'siswa' atau 'guru'. Pangkat dihitung otomatis dari peran,
-     jadi tidak perlu diisi manual. Coba ganti 'siswa' jadi 'guru' untuk melihat bedanya. --}}
-                @php
-                    // [DATA] Ambil dari session hasil formulir. Kalau belum mengisi, pakai data kosong (dummy)
-                    $sudahMasuk = session()->has('profil');
-                    $profil = session('profil', [
-                        'nama' => 'Belum ada data',
-                        'foto' => null,
-                        'id' => '-',
-                    ]);
 
-                @endphp
-
-                <div class="kdc-profile">
-                    {{-- [TEKS] Judul kecil bagian berkas --}}
-                    <div class="kdc-profile-title">// DATA DETEKTIF</div>
-
-                    <div class="kdc-profile-body">
-
-                        {{-- [GAMBAR] Foto profil. Kalau 'foto' kosong, tampil inisial nama sebagai pengganti.
-             Foto taruh di public/images/, lalu isi 'foto' => 'images/namafile.jpg' --}}
-                        <div class="kdc-avatar">
-                            @if ($profil['foto'])
-                                <img src="{{ asset($profil['foto']) }}" alt="Foto {{ $profil['nama'] }}">
-                            @else
-                                {{ strtoupper(substr($profil['nama'], 0, 1)) }}
-                            @endif
-                        </div>
-
-                        {{-- [TEKS] Kolom data. Tiap <div> = satu baris: label (dt) dan isi (dd) --}}
-                        <dl class="kdc-fields">
-                            <div class="kdc-wide">
-                                <dt>NAMA</dt>
-                                <dd>{{ $profil['nama'] }}</dd>
-                            </div>
-                            <div>
-                                <dt>ID DETEKTIF</dt>
-                                <dd>{{ $profil['id'] }}</dd>
-                            </div>
-                        </dl>
-                    </div>
-                </div>
                 {{-- [TEKS] Kotak catatan UV. Isi rahasia baru terlihat saat Senter UV NYALA --}}
                 <div class="kdc-note">
                     <strong class="kdc-red">

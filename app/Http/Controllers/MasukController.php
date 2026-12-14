@@ -71,16 +71,18 @@ class MasukController extends Controller
         if ($kartu) {
             $nama = $kartu->nama;
             $foto = $kartu->foto;
+            $id   = 'KDC-'.date('Y').'-'.str_pad($kartu->id, 3, '0', STR_PAD_LEFT);
         } elseif (session()->has('profil')) {
             $nama = session('profil.nama');
             $foto = session('profil.foto');
+            $id   = session('profil.id', '-');
         } else {
             return redirect()->route('masuk.form');
         }
 
         $fotoUrl = $foto ? asset($foto) : null;
 
-        return view('kartu.show', compact('nama', 'fotoUrl'));
+        return view('kartu.show', compact('nama', 'fotoUrl', 'id'));
     }
 
     // Log out: kartu tetap aman di database

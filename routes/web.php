@@ -5,6 +5,7 @@ use App\Http\Controllers\GoogleController;
 use App\Http\Controllers\MasukController;
 use App\Http\Middleware\EnsureDetektif;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     return view('home');
@@ -21,10 +22,9 @@ Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name
 // Kartu detektif
 Route::get('/masuk', [MasukController::class, 'form'])->name('masuk.form');
 Route::post('/masuk', [MasukController::class, 'simpan'])->name('masuk.simpan');
-Route::get('/kartu', [MasukController::class, 'kartu'])->name('kartu.show');
+Route::get('/kartu-anggota', [MasukController::class, 'kartu'])->name('kartu-anggota.index');
 Route::post('/keluar', [MasukController::class, 'keluar'])->name('keluar');
 
-// Game: hanya untuk yang sudah punya kartu / login
 // Game: hanya untuk yang sudah punya kartu / login
 Route::middleware(EnsureDetektif::class)->group(function () {
     Route::get('/misi', [CaseController::class, 'index'])->name('cases.index');
@@ -47,9 +47,6 @@ Route::get('/bukti', function () {
 Route::get('/sandi', function () {
     return view('sandi.index');
 })->name('sandi.index');
-Route::get('/kartu-anggota', function () {
-    return view('kartu.show');
-})->name('kartu-anggota.index');
 
 // Halaman game: hanya untuk yang sudah punya session detektif (middleware buatan Kakak)
 

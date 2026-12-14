@@ -29,9 +29,9 @@
             <a href="{{ route('kartu-anggota.index') }}" class="{{ request()->is('anggota*') ? 'active' : '' }}">Kartu
                 Anggota</a>
             @if (session()->has('detektif_nama'))
-                <form method="POST" action="{{ route('logout') }}" style="margin:0">
+                <form method="POST" action="{{ route('logout') }}" class="dc-logout-form">
                     @csrf
-                    <button type="submit">Log Out</button>
+                    <button type="submit" class="dc-logout">Log Out</button>
                 </form>
             @else
                 <a href="{{ route('login') }}">Login</a>
