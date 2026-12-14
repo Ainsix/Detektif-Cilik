@@ -60,7 +60,7 @@ class MasukController extends Controller
             ]);
         }
 
-        return redirect()->route('kartu.show');
+        return redirect('/');
     }
 
     // Menampilkan kartu detektif

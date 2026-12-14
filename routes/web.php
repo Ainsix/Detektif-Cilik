@@ -29,3 +29,11 @@ Route::middleware(EnsureDetektif::class)->group(function () {
     Route::get('/misi', [CaseController::class, 'index'])->name('cases.index');
     Route::get('/misi/{id}', [CaseController::class, 'show'])->name('cases.show');
 });
+
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+Route::get('/panduan', function () {
+    return view('panduan');
+})->name('panduan');

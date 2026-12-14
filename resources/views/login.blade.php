@@ -3,32 +3,22 @@
 @section('title', 'Masuk Markas - Klub Detektif Cilik')
 
 @section('content')
-@php
-    $badges = [
-        ['value' => 'Elang Teliti',        'icon' => '🦅'],
-        ['value' => 'Burung Hantu Bijak',  'icon' => '🦉'],
-        ['value' => 'Rubah Cerdik',        'icon' => '🦊'],
-        ['value' => 'Singa Pemberani',     'icon' => '🦁'],
-    ];
-@endphp
-
 <div class="lg">
-    <form class="lg-card" method="POST" action="{{ route('login.process') }}">
-        @csrf
+    <div class="lg-card">
 
         <div class="lg-tab">FORMULIR PENDAFTARAN // DETEKTIF BARU</div>
 
         <span class="lg-stamp">IZIN MASUK MARKAS</span>
 
-        <h1 class="lg-title">Siapa Namamu, Detektif?</h1>
+        <h1 class="lg-title">Selamat Datang, Detektif!</h1>
         <p class="lg-desc">
-            Isi data diri dan pilih lencanamu. Setelah itu kamu bisa membuka Berkas Misi
-            dan mulai menyelidiki kasus pertamamu.
+            Masuk dengan akun Google untuk membuat kartu detektifmu,
+            lalu mulai menyelidiki kasus pertamamu.
         </p>
 
         @if ($errors->any())
             <div class="lg-error">
-                <strong>Ups, ada yang belum lengkap:</strong>
+                <strong>Ups, ada masalah:</strong>
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -47,43 +37,7 @@
             MASUK DENGAN GOOGLE
         </a>
 
-        <div class="lg-or">ATAU ISI MANUAL</div>
-
-        <label class="lg-label" for="nama_detektif">NAMA DETEKTIF</label>
-        <input
-            id="nama_detektif"
-            name="nama_detektif"
-            class="lg-input"
-            type="text"
-            maxlength="30"
-            placeholder="Contoh: Detektif Awi"
-            value="{{ old('nama_detektif') }}"
-            required
-            autofocus
-        >
-
-        <div class="lg-label">PILIH LENCANA</div>
-        <div class="lg-badges">
-            @foreach ($badges as $badge)
-                <label class="lg-badge">
-                    <input
-                        type="radio"
-                        name="lencana"
-                        value="{{ $badge['value'] }}"
-                        @checked(old('lencana') === $badge['value'])
-                        required
-                    >
-                    <span class="lg-badge-box">
-                        <span class="lg-badge-icon">{{ $badge['icon'] }}</span>
-                        <span class="lg-badge-name">{{ $badge['value'] }}</span>
-                    </span>
-                </label>
-            @endforeach
-        </div>
-
-        <button type="submit" class="lg-btn">🔍 MASUK MARKAS</button>
-
         <p class="lg-motto">"JUJUR • TELITI • PEMBERANI"</p>
-    </form>
+    </div>
 </div>
 @endsection

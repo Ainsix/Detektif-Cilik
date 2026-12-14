@@ -180,6 +180,15 @@ body.uv-on {
 }
 
 /* Tab map di atas kertas */
+/* Wadah tab: berjajar ke samping */
+.kdc-tabs {
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    margin-left: 40px;
+}
+
+/* Tab map di atas kertas */
 .kdc-tab {
     display: inline-block;
     background: #d8cba8;
@@ -189,7 +198,17 @@ body.uv-on {
     letter-spacing: 2px;
     padding: 8px 26px;
     border-radius: 8px 8px 0 0;
-    margin-left: 40px;
+    text-decoration: none;
+}
+
+/* Tab yang tidak sedang dibuka sedikit lebih redup */
+a.kdc-tab {
+    opacity: .75;
+    transition: opacity .15s;
+}
+
+a.kdc-tab:hover {
+    opacity: 1;
 }
 
 /* Kertas utama (latar krem bergaris) */
@@ -342,6 +361,58 @@ body.uv-on .kdc-secret {
     color: #9ca3af;
     font-size: .8rem;
     margin-top: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  margin-left: 40px;
+}
+
+.tab {
+  padding: 8px 24px;
+  background: #d9c9a0;
+  border-radius: 8px 8px 0 0;
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.tab.aktif {
+  background: #e3d5ae;
+  opacity: 1;
+}
+
+/* ---------- Tips ---------- */
+
+.pg-tips {
+  max-width: 700px;
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid #b3ad9e;
+  border-radius: 4px;
+}
+
+.pg-tips-title {
+  margin: 0 0 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 1.2rem;
+  color: #a52a2a;
+}
+
+.pg-tips ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.pg-cta {
+  display: flex;
 }
 
 /* HP / layar kecil: jadi satu kolom */
@@ -1795,6 +1866,29 @@ Tq scene
   background: #b3ad9e;
 }
 
+/* ---------- Tombol Keluar di navbar ---------- */
+
+.dc-menu form {
+  margin: 0;
+}
+
+.dc-logout {
+  padding: 0 0 4px;
+  background: none;
+  color: #e5e7eb;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.dc-logout:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
 /* =================================
    KARTU DETEKTIF
 ================================= */
@@ -2285,5 +2379,175 @@ Tq scene
   .kdc-fields {
     grid-template-columns: 1fr;
     width: 100%;
+  }
+}
+
+/* =================================
+   PANDUAN BERMAIN (BERANDA)
+================================= */
+
+.pg {
+  padding: 10px 36px 70px;
+  font-family: 'Courier Prime', monospace;
+}
+
+.pg-tab {
+  display: inline-block;
+  margin-left: 40px;
+  padding: 8px 26px;
+  background: #d8cba8;
+  color: #3a3328;
+  border-radius: 8px 8px 0 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pg-paper {
+  padding: 48px 60px 44px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0 2px, transparent 2px 5px),
+    radial-gradient(ellipse at center, #eee3c6 0%, #d9ccaa 100%);
+  border-radius: 8px;
+  color: #1a1a1a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pg-title {
+  margin: 0 0 10px;
+  font-family: 'Special Elite', monospace;
+  font-size: 2.4rem;
+}
+
+.pg-lead {
+  max-width: 700px;
+  margin: 0 0 40px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+/* ---------- Langkah-langkah ---------- */
+
+.pg-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px 24px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-step {
+  position: relative;
+  padding: 34px 22px 22px;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid #b3ad9e;
+  border-radius: 6px;
+}
+
+.pg-num {
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #a52a2a;
+  color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+  font-family: 'Special Elite', monospace;
+  font-size: 1.1rem;
+}
+
+.pg-icon {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 2.2rem;
+}
+
+.pg-step h3 {
+  margin: 0 0 8px;
+  font-family: 'Special Elite', monospace;
+  font-size: 1.2rem;
+}
+
+.pg-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+/* ---------- Tips ---------- */
+
+.pg-tips {
+  padding: 24px 28px;
+  background: #1c1612;
+  color: #e5e7eb;
+  border-radius: 6px;
+}
+
+.pg-tips-title {
+  margin: 0 0 14px;
+  color: #d9a441;
+  font-family: 'Special Elite', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.pg-tips ul {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.pg-tips li::marker {
+  color: #d9a441;
+}
+
+
+/* ---------- Tombol ---------- */
+
+.pg-cta {
+  margin-top: 32px;
+  text-align: center;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 992px) {
+  .pg-paper {
+    padding: 36px 28px;
+  }
+
+  .pg-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .pg {
+    padding: 10px 14px 50px;
+  }
+
+  .pg-tab {
+    margin-left: 16px;
+  }
+
+  .pg-paper {
+    padding: 30px 18px;
+  }
+
+  .pg-title {
+    font-size: 1.8rem;
+  }
+
+  .pg-steps {
+    grid-template-columns: 1fr;
   }
 }

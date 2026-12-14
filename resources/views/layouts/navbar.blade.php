@@ -31,7 +31,7 @@
                 {{-- Logout harus POST (aturan Laravel), jadi pakai form + @csrf --}}
                 <form method="POST" action="{{ route('keluar') }}" style="margin:0">
                     @csrf
-                    <button type="submit">Log out</button>
+                    <button type="submit" class="dc-logout">Log Out</button>
                 </form>
             @else
                 <a href="{{ route('login') }}">Login</a>

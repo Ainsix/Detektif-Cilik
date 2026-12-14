@@ -6,7 +6,10 @@
     <div class="kdc-wrap">
 
         {{-- [TEKS] Label tab map di pojok kiri atas --}}
-        <div class="kdc-tab">RAHASIA JUNIOR</div>
+        <div class="kdc-tabs">
+            <div class="kdc-tab">RAHASIA JUNIOR</div>
+            <a class="kdc-tab" href="{{ route('panduan') }}">PANDUAN BERMAIN</a>
+        </div>
 
         <section class="kdc-paper">
 
@@ -70,14 +73,14 @@
                             <div>
                                 <dt>ID DETEKTIF</dt>
                                 <dd>{{ $profil['id'] }}</dd>
-                            
+                            </div>
                         </dl>
                     </div>
                 </div>
                 {{-- [TEKS] Kotak catatan UV. Isi rahasia baru terlihat saat Senter UV NYALA --}}
                 <div class="kdc-note">
                     <strong class="kdc-red">
-                        <> CATATAN TINTA TAK TERLIHAT:
+                        👁 CATATAN TINTA TAK TERLIHAT:
                     </strong>
                     Nyalakan Senter UV di pojok kanan atas untuk membaca pesan rahasia ini:
                     <span class="kdc-secret">[PESAN RAHASIA DUMMY: kode sandi markas 1234]</span>

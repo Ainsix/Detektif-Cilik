@@ -57,7 +57,7 @@ class GoogleController extends Controller
         // Sudah punya kartu: pakai kartu yang tersimpan, langsung main.
         if ($card = $user->card) {
             $card->toSession();
-            return redirect()->route('cases.index');
+            return redirect('/');
         }
 
         // Belum punya kartu: buat dulu.
