@@ -24,14 +24,14 @@
         <nav class="dc-menu">
             <a href="{{ route('cases.index') }}" class="{{ request()->routeIs('cases.*') ? 'active' : '' }}">Berkas
                 Misi</a>
-            <a href="#" class="{{ request()->is('bukti*') ? 'active' : '' }}">Papan Bukti</a>
-            <a href="#" class="{{ request()->is('sandi*') ? 'active' : '' }}">Mesin Sandi</a>
-            <a href="#" class="{{ request()->is('anggota*') ? 'active' : '' }}">Kartu Anggota</a>
-            @if (session()->has('profil'))
-                {{-- Logout harus POST (aturan Laravel), jadi pakai form + @csrf --}}
-                <form method="POST" action="{{ route('keluar') }}" style="margin:0">
+            <a href="{{ route('sandi.index') }}" class="{{ request()->is('sandi*') ? 'active' : '' }}">Mesin
+                Sandi</a>
+            <a href="{{ route('kartu-anggota.index') }}" class="{{ request()->is('anggota*') ? 'active' : '' }}">Kartu
+                Anggota</a>
+            @if (session()->has('detektif_nama'))
+                <form method="POST" action="{{ route('logout') }}" style="margin:0">
                     @csrf
-                    <button type="submit" class="dc-logout">Log Out</button>
+                    <button type="submit">Log Out</button>
                 </form>
             @else
                 <a href="{{ route('login') }}">Login</a>

@@ -1,390 +1,222 @@
+(() => {
+    const L = window.LEVEL;
+    const $ = (s) => document.querySelector(s);
+    const stage = $("#stage"),
+        sayBox = $("#say"),
+        bag = $("#bag"),
+        notes = $("#notes");
 
-// =========================================
-// 1. NAVBAR - SENTER UV
-// =========================================
+    const state = {
+        flags: new Set(),
+        inv: new Set(L.items.filter((i) => !i.hidden).map((i) => i.id)),
+        done: new Set(),
+        hint: 0,
+        lastFb: -1,
+    };
+    const itemById = Object.fromEntries(L.items.map((i) => [i.id, i]));
+    const zoneEl = {};
 
-document.addEventListener('DOMContentLoaded', function () {
+    const place = (e, r) => {
+        e.style.left = r[0] + "%";
+        e.style.top = r[1] + "%";
+        e.style.width = r[2] + "%";
+        e.style.height = r[3] + "%";
+    };
 
-    const uvToggle = document.getElementById('uvToggle');
-    const uvState = document.getElementById('uvState');
-
-    if (uvToggle && uvState) {
-        uvToggle.addEventListener('click', function () {
-            const on = this.classList.toggle('on');
-
-            document.body.classList.toggle('uv-on', on);
-            uvState.textContent = on ? 'NYALA' : 'MATI';
-        });
-    }
-
-
-    // =========================================
-    // 2. HOME
-    // =========================================
-
-    // JavaScript home
-
-
-    // =========================================
-    // 3. ARSIP MISI
-    // =========================================
-
-    document.querySelectorAll('.arsip-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            const filter = this.dataset.filter;
-
-            document.querySelectorAll('.arsip-chip').forEach(c => {
-                c.classList.remove('active');
-            });
-
-            this.classList.add('active');
-
-            document.querySelectorAll('.arsip-card').forEach(function (card) {
-                const cocok = filter === 'semua' || card.dataset.level === filter;
-                card.style.display = cocok ? 'flex' : 'none';
-            });
-        });
+    // ---------- bangun panggung ----------
+    (L.decor || []).forEach((d) => {
+        const e = document.createElement("div");
+        e.className = "decor " + d.class;
+        place(e, d.rect);
+        if (d.text) e.textContent = d.text;
+        stage.appendChild(e);
     });
 
-
-    // =========================================
-    // 4. PAPAN BUKTI
-    // =========================================
-
-    document.querySelectorAll('.pb-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-            const filter = this.dataset.filter;
-
-            document.querySelectorAll('.pb-chip').forEach(c => {
-                c.classList.remove('active');
-            });
-
-            this.classList.add('active');
-
-            document.querySelectorAll('.pb-tier').forEach(function (t) {
-                const cocok = filter === 'semua' || t.dataset.tier === filter;
-
-                t.style.display = cocok ? '' : 'none';
-
-                if (filter !== 'semua' && cocok) {
-                    t.open = true;
-                }
-            });
-        });
-    });
-
-
-    // Modal Papan Bukti
-    const pbModal = document.getElementById('pbModal');
-
-    if (pbModal) {
-        const pbModalKode = document.getElementById('pbModalKode');
-        const pbModalJudul = document.getElementById('pbModalJudul');
-        const pbModalLaporan = document.getElementById('pbModalLaporan');
-        const pbClose = document.getElementById('pbClose');
-
-        document.querySelectorAll('.pb-card').forEach(function (card) {
-            card.addEventListener('click', function () {
-                if (pbModalKode) pbModalKode.textContent = this.dataset.kode || '';
-                if (pbModalJudul) pbModalJudul.textContent = this.dataset.judul || '';
-                if (pbModalLaporan) pbModalLaporan.textContent = this.dataset.laporan || '';
-
-                pbModal.hidden = false;
-            });
-        });
-
-        if (pbClose) {
-            pbClose.addEventListener('click', function () {
-                pbModal.hidden = true;
-            });
+    L.zones.forEach((z) => {
+        const e = document.createElement("button");
+        e.type = "button";
+        e.className = "zone " + (z.class || "");
+        e.dataset.zone = z.id;
+        if (z.plate) e.dataset.plate = z.plate;
+        if (z.z) e.style.zIndex = z.z;
+        if (z.hidden) e.hidden = true;
+        place(e, z.rect);
+        e.setAttribute("aria-label", z.label);
+        if (z.icon) {
+            const i = document.createElement("span");
+            i.className = "zicon";
+            i.textContent = z.icon;
+            e.appendChild(i);
         }
-
-        pbModal.addEventListener('click', function (e) {
-            if (e.target === pbModal) {
-                pbModal.hidden = true;
-            }
-        });
-
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                pbModal.hidden = true;
-            }
-        });
-    }
-
-
-    // =========================================
-    // 5. MESIN SANDI
-    // =========================================
-
-    // SANDIKAN: teks menjadi angka
-    const msInTeks = document.getElementById('msInTeks');
-    const msOutAngka = document.getElementById('msOutAngka');
-
-    if (msInTeks && msOutAngka) {
-        msInTeks.addEventListener('input', function () {
-            const kata = this.value.toUpperCase().split(/\s+/).filter(Boolean);
-
-            const hasil = kata.map(function (k) {
-                return k.split('')
-                    .filter(h => h >= 'A' && h <= 'Z')
-                    .map(h => h.charCodeAt(0) - 64)
-                    .join('-');
-            }).filter(Boolean).join(' / ');
-
-            msOutAngka.textContent = hasil || '...';
-        });
-    }
-
-
-    // PECAHKAN: angka menjadi teks
-    const msInAngka = document.getElementById('msInAngka');
-    const msOutTeks = document.getElementById('msOutTeks');
-
-    if (msInAngka && msOutTeks) {
-        msInAngka.addEventListener('input', function () {
-            const kata = this.value.split('/')
-                .map(k => k.trim())
-                .filter(Boolean);
-
-            const hasil = kata.map(function (k) {
-                return k.split('-').map(function (n) {
-                    const angka = parseInt(n, 10);
-
-                    if (isNaN(angka)) return '';
-
-                    return (angka >= 1 && angka <= 26)
-                        ? String.fromCharCode(angka + 64)
-                        : '?';
-                }).join('');
-            }).join(' ');
-
-            msOutTeks.textContent = hasil || '...';
-        });
-    }
-    
-    // =========================================
-    // 6. PREVIEW FOTO KARTU DETEKTIF
-    // =========================================
-
-    const fotoInput = document.getElementById('foto');
-    const fotoPreview = document.getElementById('kpPreview');
-    const fotoIcon = document.getElementById('kpIcon');
-    const fotoHint = document.getElementById('kpHint');
-
-    if (fotoInput && fotoPreview) {
-        fotoInput.addEventListener('change', function () {
-
-            const file = this.files[0];
-
-            if (!file) return;
-
-            // Periksa format gambar
-            if (!file.type.startsWith('image/')) {
-                alert('Silakan pilih file gambar!');
-                this.value = '';
-                return;
-            }
-
-            // Maksimal ukuran 2 MB
-            if (file.size > 2 * 1024 * 1024) {
-                alert('Ukuran foto maksimal 2 MB!');
-                this.value = '';
-                return;
-            }
-
-            // Tampilkan foto
-            const reader = new FileReader();
-
-            reader.onload = function (e) {
-                fotoPreview.src = e.target.result;
-                fotoPreview.hidden = false;
-
-                if (fotoIcon) {
-                    fotoIcon.hidden = true;
-                }
-
-                if (fotoHint) {
-                    fotoHint.textContent = 'Ganti foto';
-                }
-            };
-
-            reader.readAsDataURL(file);
-        });
-    }
-});
-
-
-
-/* ===== Quest Board ===== */
-(function () {
-  var filters = document.getElementById('qbFilters');
-  if (!filters) return; // bukan halaman quest board
-
-  var notes = document.querySelectorAll('.qb-note');
-  var buttons = filters.querySelectorAll('button');
-
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      buttons.forEach(function (x) { x.classList.remove('on'); });
-      b.classList.add('on');
-
-      notes.forEach(function (n) {
-        n.classList.toggle('hide', b.dataset.f !== 'all' && n.dataset.c !== b.dataset.f);
-      });
+        const t = document.createElement("span");
+        t.className = "tag";
+        t.textContent = z.label;
+        e.appendChild(t);
+        e.addEventListener("click", () => onClick(z));
+        stage.appendChild(e);
+        zoneEl[z.id] = e;
     });
-  });
+
+    // ---------- UI ----------
+    function talk(text) {
+        sayBox.textContent = text;
+        sayBox.classList.add("on");
+        clearTimeout(talk.t);
+        talk.t = setTimeout(() => sayBox.classList.remove("on"), 7000);
+    }
+
+    function renderBag() {
+        bag.innerHTML = "";
+        L.items
+            .filter((i) => state.inv.has(i.id))
+            .forEach((it) => {
+                const b = document.createElement("div");
+                b.className = "item";
+                b.title = it.label;
+                b.innerHTML = "<span></span><small></small>";
+                b.firstChild.textContent = it.icon;
+                b.lastChild.textContent = it.label;
+                b.addEventListener("pointerdown", (ev) => startDrag(ev, it));
+                bag.appendChild(b);
+            });
+    }
+
+    function addNote(text) {
+        const li = document.createElement("li");
+        li.textContent = text;
+        notes.appendChild(li);
+    }
+
+    // ---------- drag dari tas (mouse + sentuh) ----------
+    function startDrag(ev, item) {
+        ev.preventDefault();
+        const ghost = document.createElement("div");
+        ghost.className = "ghost";
+        ghost.textContent = item.icon;
+        document.body.appendChild(ghost);
+        stage.classList.add("dragging");
+        const move = (e) => {
+            ghost.style.left = e.clientX + "px";
+            ghost.style.top = e.clientY + "px";
+        };
+        const up = (e) => {
+            removeEventListener("pointermove", move);
+            removeEventListener("pointerup", up);
+            removeEventListener("pointercancel", up);
+            ghost.remove();
+            stage.classList.remove("dragging");
+            const hit = document.elementFromPoint(e.clientX, e.clientY);
+            const z = hit && hit.closest("[data-zone]");
+            if (z) onDrop(item.id, z.dataset.zone);
+        };
+        move(ev);
+        addEventListener("pointermove", move);
+        addEventListener("pointerup", up);
+        addEventListener("pointercancel", up);
+    }
+
+    // ---------- logika rule ----------
+    const met = (r) => (r.requires || []).every((f) => state.flags.has(f));
+
+    function resolve(list) {
+        if (!list.length) return false;
+        const r = list.find(met);
+        if (!r) {
+            talk(list[0].need || "Belum bisa dilakukan sekarang.");
+            return true;
+        }
+        const idx = L.rules.indexOf(r);
+        if (state.done.has(idx) && !r.win) {
+            talk(r.again || r.say || "Sudah dilakukan.");
+            return true;
+        }
+        state.done.add(idx);
+        run(r);
+        return true;
+    }
+
+    function onDrop(itemId, zoneId) {
+        const hit = resolve(
+            L.rules.filter((r) => r.item === itemId && r.zone === zoneId),
+        );
+        if (!hit) fallback();
+    }
+
+    function onClick(z) {
+        const hit = resolve(L.rules.filter((r) => r.click === z.id));
+        if (!hit && z.look) talk(z.look);
+    }
+
+    function fallback() {
+        const f = L.fallback || ["Tidak terjadi apa-apa."];
+        let n;
+        do {
+            n = Math.floor(Math.random() * f.length);
+        } while (f.length > 1 && n === state.lastFb);
+        state.lastFb = n;
+        talk(f[n]);
+    }
+
+    function run(r) {
+        if (r.say) talk(r.say);
+        if (r.clue) {
+            state.flags.add(r.clue.id);
+            addNote(r.clue.text);
+        }
+        if (r.flag) state.flags.add(r.flag);
+        if (r.spawn) {
+            state.inv.add(r.spawn);
+            renderBag();
+        }
+        if (r.consume && r.item) {
+            state.inv.delete(r.item);
+            renderBag();
+        }
+        (r.reveal || []).forEach((id) => {
+            zoneEl[id].hidden = false;
+        });
+        (r.hide || []).forEach((id) => {
+            zoneEl[id].hidden = true;
+        });
+        if (r.move) {
+            const [id, dx, dy] = r.move,
+                z = L.zones.find((q) => q.id === id),
+                e = zoneEl[id];
+            z.rect = [
+                z.rect[0] + dx,
+                z.rect[1] + (dy || 0),
+                z.rect[2],
+                z.rect[3],
+            ];
+            place(e, z.rect);
+        }
+        if (r.win) win();
+    }
+
+    function win() {
+        // simpan progres di server (session) supaya kartu di /misi jadi "Terpecahkan"
+        if (window.SOLVE_URL) {
+            const tok = document.querySelector('meta[name="csrf-token"]');
+            fetch(window.SOLVE_URL, {
+                method: "POST",
+                headers: {
+                    "X-CSRF-TOKEN": tok ? tok.content : "",
+                    Accept: "application/json",
+                },
+            }).catch(() => {});
+        }
+        const w = L.win || {};
+        $("#win-title").textContent = w.title || "Selesai!";
+        $("#win-text").textContent = w.text || "";
+        $("#win-lesson").textContent = w.lesson || "";
+        $("#win").hidden = false;
+    }
+
+    $("#hint").addEventListener("click", () => {
+        const h = L.hints || [];
+        if (h.length) talk(h[Math.min(state.hint++, h.length - 1)]);
+    });
+
+    renderBag();
+    talk(L.intro || "");
 })();
-
-document.addEventListener('DOMContentLoaded', function () {
-  var root = document.getElementById('tq');
-  var L = window.TQ_LEVEL;
-  if (!root || !L) return; // bukan halaman level
-
-  var triesEl = document.getElementById('tqTries');
-  var toast = document.getElementById('tqToast');
-  var clueList = document.getElementById('tqClues');
-  var modal = document.getElementById('tqModal');
-
-  var clues = {};
-  var tries = 0;
-  var hintNo = 0;
-  var over = false;
-  var drag = null;
-  var toastTimer;
-
-  function pick(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
-
-  /* ---------- Pesan ---------- */
-  function show(icon, text, kind, zoneEl) {
-    toast.innerHTML = '<span class="tq-toast-icon"></span><span class="tq-toast-text"></span>';
-    toast.firstChild.textContent = icon;
-    toast.lastChild.textContent = text;
-    toast.className = 'tq-toast show ' + kind;
-
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.remove('show');
-    }, 6000);
-
-    if (kind === 'troll' && zoneEl) {
-      zoneEl.classList.remove('shake');
-      void zoneEl.offsetWidth; // restart animasi
-      zoneEl.classList.add('shake');
-    }
-  }
-
-  function addClue(c) {
-    clues[c.id] = true;
-    var empty = clueList.querySelector('.empty');
-    if (empty) empty.remove();
-
-    var li = document.createElement('li');
-    li.textContent = c.text;
-    clueList.appendChild(li);
-  }
-
-  function win() {
-    over = true;
-    document.getElementById('tqWinTitle').textContent = L.win.title;
-    document.getElementById('tqWinText').textContent = L.win.text;
-    document.getElementById('tqWinLesson').textContent = L.win.lesson;
-    modal.hidden = false;
-  }
-
-  /* ---------- Logika interaksi ---------- */
-  function play(item, zone, zoneEl) {
-    tries++;
-    triesEl.textContent = tries;
-
-    var rule = L.rules.find(function (r) {
-      return [].concat(r.item).indexOf(item) > -1 && r.zone === zone;
-    });
-
-    if (!rule) {
-      return show('😏', pick(L.fallback), 'troll', zoneEl);
-    }
-
-    var missing = (rule.requires || []).some(function (id) {
-      return !clues[id];
-    });
-    if (missing) {
-      return show('😏', rule.need, 'troll', zoneEl);
-    }
-
-    if (rule.clue && !clues[rule.clue.id]) addClue(rule.clue);
-
-    if (rule.spawn) {
-      var spawned = root.querySelector('[data-item="' + rule.spawn + '"]');
-      if (spawned) spawned.classList.remove('hide');
-    }
-
-    if (rule.win) return win();
-
-    show('🔎', rule.say, 'info');
-  }
-
-  /* ---------- Drag and drop (mouse & sentuh) ---------- */
-  function zoneAt(x, y) {
-    var el = document.elementFromPoint(x, y);
-    return el ? el.closest('.tq-zone') : null;
-  }
-
-  function clearOver() {
-    root.querySelectorAll('.tq-zone.over').forEach(function (z) {
-      z.classList.remove('over');
-    });
-  }
-
-  function move(e) {
-    if (!drag) return;
-    drag.ghost.style.left = e.clientX - drag.dx + 'px';
-    drag.ghost.style.top = e.clientY - drag.dy + 'px';
-
-    clearOver();
-    var z = zoneAt(e.clientX, e.clientY);
-    if (z) z.classList.add('over');
-  }
-
-  function end(e, dropped) {
-    if (!drag) return;
-
-    var z = dropped ? zoneAt(e.clientX, e.clientY) : null;
-    var item = drag.el.dataset.item;
-
-    drag.ghost.remove();
-    drag.el.classList.remove('is-drag');
-    clearOver();
-    drag = null;
-
-    if (z) play(item, z.dataset.zone, z);
-  }
-
-  root.addEventListener('pointerdown', function (e) {
-    var el = e.target.closest('.tq-item');
-    if (!el || over) return;
-    e.preventDefault();
-
-    var r = el.getBoundingClientRect();
-    var ghost = el.cloneNode(true);
-    ghost.classList.add('tq-ghost');
-    ghost.style.width = r.width + 'px';
-    document.body.appendChild(ghost);
-
-    drag = { el: el, ghost: ghost, dx: e.clientX - r.left, dy: e.clientY - r.top };
-    el.classList.add('is-drag');
-    move(e);
-  });
-
-  document.addEventListener('pointermove', move);
-  document.addEventListener('pointerup', function (e) { end(e, true); });
-  document.addEventListener('pointercancel', function (e) { end(e, false); });
-
-  /* ---------- Petunjuk ---------- */
-  document.getElementById('tqHint').addEventListener('click', function () {
-    show('💡', L.hints[hintNo % L.hints.length], 'info');
-    hintNo++;
-  });
-});

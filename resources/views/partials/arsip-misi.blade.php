@@ -3,29 +3,11 @@
      misalnya $missions yang dikirim dari Controller (Mission::all()).
      Kunci 'level' dipakai juga untuk filter tombol di atas kartu. --}}
 @php
-    $cases = [
-        [
-            'no' => '01',
-            'level' => 'mudah',
-            'judul' => 'kabel hdmi proyektor ilang',
-            'desc' => 'Waktu memasang proyektor saat kelas, kabel hdmi tidak ditemukan CARI KABELMNYA',
-            'solved' => false,
-        ],
-        [
-            'no' => '02',
-            'level' => 'sedang',
-            'judul' => 'Sendal ilang depan lab 25',
-            'desc' => 'Kamu ga sengaja bawa sendal besar punya orang lain, cari tau dan kembalikan sendal itu',
-            'solved' => false,
-        ],
-        [
-            'no' => '03',
-            'level' => 'terpecahkan',
-            'judul' => 'spion kiri zikri ilang',
-            'desc' => 'Spion kiri zikriwil ilang dan ga tau siapa yang nyruri di parkiran FKIP saat STATISTIKAAAAA',
-            'solved' => true, // true = tampil stempel TERPECAHKAN
-        ],
-    ];
+    // [DATA] Kasus dari config/kasus.php
+    $cases = config('kasus');
+    // Daftar kasus yang dipecahkan pemain ini (dari database kalau sudah login Google)
+    $selesai = \App\Support\Progres::daftar();
+
 @endphp
 
 <section class="arsip">
@@ -52,19 +34,34 @@
     {{-- ========== DAFTAR KARTU KASUS ========== --}}
     <div class="arsip-grid">
         @foreach ($cases as $c)
+            {{-- [DATA] Cek: apakah nomor kasus ini ada di daftar $selesai milik pemain?
+         in_array(cari_apa, di_mana). Hasilnya true / false.
+          --}}
+            @php $solved = in_array($c['no'], $selesai); @endphp
             {{-- data-level dipakai JavaScript di bawah untuk menyaring kartu --}}
-            <article class="arsip-card" data-level="{{ $c['level'] }}">
-
+            {{-- data-level = tingkat kasus (dipakai filter Mudah/Sedang/Sulit).
+     data-solved = 1 kalau sudah dipecahkan, 0 kalau belum (dipakai filter Terpecahkan).
+     Dua atribut ini dibaca oleh JavaScript di bagian bawah file. --}}
+            <article class="arsip-card" data-level="{{ $c['level'] }}" data-solved="{{ $solved ? 1 : 0 }}">
                 {{-- [TEKS] Baris atas: nomor kasus + badge level --}}
                 <div class="arsip-card-top">
                     <span class="arsip-no">KASUS #{{ $c['no'] }}</span>
                     <span class="arsip-level">LEVEL: {{ strtoupper($c['level']) }}</span>
                 </div>
 
-                {{-- [TEKS] Stempel merah, hanya muncul kalau 'solved' = true --}}
-                @if ($c['solved'])
+                {{-- [TEKS] Stempel TERPECAHKAN. Tampil hanya kalau $solved = true,
+     yaitu kalau pemain ini sudah menebak pelaku kasus ini dengan benar.
+     Dulu kondisinya @if ($c['solved']) yang sama untuk semua orang, itu penyebab bug. --}}
+                @if ($solved)
                     <span class="arsip-stamp">TERPECAHKAN</span>
                 @endif
+
+                {{-- [LINK] Tombol menuju halaman kasus.
+     route('misi.show', $c['no']) membuat URL /misi/01, /misi/02, dst.
+     'misi.show' adalah nama route yang kita tulis di routes/web.php.
+     Kalau pemain belum membuat kartu detektif, controller akan
+     mengalihkannya ke halaman /masuk. --}}
+                <a href="{{ route('misi.show', $c['no']) }}" class="arsip-btn">🔍 PERIKSA &amp; TEBAK PELAKU</a>
 
                 {{-- [TEKS] Judul kasus --}}
                 <h3 class="arsip-card-title">{{ $c['judul'] }}</h3>
