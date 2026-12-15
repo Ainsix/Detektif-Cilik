@@ -52,11 +52,3 @@ Route::middleware(EnsureDetektif::class)->group(function () {
     Route::post('/misi/{id}/selesai', [CaseController::class, 'solve'])->name('cases.solve');
     Route::post('/misi/{id}/reset', [CaseController::class, 'resetCase'])->name('cases.reset');
 });
-<<<<<<< HEAD
-
-Route::post('/misi/{id}/selesai', [CaseController::class, 'solve'])
-    ->name('cases.solve');
-=======
-Route::get('/tes-404', fn () => abort(404));
-Route::get('/tes-419', fn () => abort(419));
->>>>>>> 4394cead14bc8f42f77813e32f1d591f7f964b03
