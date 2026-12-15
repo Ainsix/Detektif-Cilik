@@ -21,6 +21,8 @@ class Progres
     // Mencatat satu kasus terpecahkan untuk pemain ini
     public static function catat(string $no): void
     {
+        \Log::info('catat dipanggil', ['no' => $no, 'login' => Auth::check(), 'user' => Auth::id()]);
+
         if (Auth::check()) {
             CaseProgress::firstOrCreate(['user_id' => Auth::id(), 'case_no' => $no]);
 
@@ -28,8 +30,15 @@ class Progres
         }
 
         $selesai = session('selesai', []);
-        if (! in_array($no,$selesai)) {
-            $selesai[] =$no;
+        if (! in_array($no, $selesai)) {
+            $selesai[] = $no;
+            session(['selesai' => $selesai]);
+            session()->save();
+        }
+
+        $selesai = session('selesai', []);
+        if (! in_array($no, $selesai)) {
+            $selesai[] = $no;
             session(['selesai' => $selesai]);
             session()->save();
         }

@@ -1,47 +1,114 @@
 <?php
 
-// Level 1 - DEMO mekanik: klik untuk menggeser lemari, seret kunci ke brankas.
-// Zone dengan 'z' lebih tinggi menutupi zone di belakangnya, jadi brankas baru bisa dijatuhi
-// benda setelah lemari digeser.
+// Level 1 - Misteri Kue Cokelat Hilang (dipindah dari CaseController::misiSatu)
 return [
-    // Data kartu di halaman /misi. 'after' => id level yang harus selesai dulu (null = langsung terbuka).
+    // Data kartu di halaman /misi. 'after' => nomor level yang harus selesai dulu (null = langsung terbuka).
     'meta' => [
         'number' => 1,
         'level' => 'mudah',
-        'icon' => '🗝️',
-        'subject' => 'Demo • Klik & Seret',
-        'title' => 'Demo: Brankas di Balik Lemari',
-        'description' => 'Ada yang janggal dengan lemari di Lab 25. Geser lemarinya, temukan kunci, lalu buka brankas.',
+        'icon' => '🐾',
+        'subject' => 'IPA • Ciri Hewan',
+        'title' => 'Misteri Kue Cokelat Hilang',
+        'description' => 'Sepiring kue cokelat di meja dapur berkurang satu potong. Ditemukan remah kue dan jejak kaki kecil menuju keranjang tidur.',
         'after' => null,
     ],
 
-    'title' => 'Demo: Brankas di Balik Lemari',
-    'intro' => 'Ada yang janggal dengan lemari itu. Coba klik lemarinya.',
+    'id' => 1,
+    'bg_image' => 'images/kantin.jpg',
+    'banner_top' => 'SELIDIKI',
+    'banner_bottom' => 'MISI 01',
+    'title' => 'Misteri Kue Cokelat Hilang',
+    'intro' => 'Sepiring kue cokelat di meja kantin berkurang satu potong. Seret alat bantu dari Tas Bukti ke titik di kantin untuk memeriksa remah kue, jejak lantai, dan keranjang kucing!',
+    'suspect_heading' => 'Siapa yang Mengambil Kue Cokelat?',
+    'suspect_intro' => 'Cocokkan petunjuk di Buku Catatan Bukti sebelah kanan dengan profil masing-masing tersangka.',
 
-    'decor' => require __DIR__.'/_scenes/lab.php',
+    'props' => [
+        ['image' => 'images/kue.jpg',         'alt' => 'Kue Cokelat',      'left' => 45.0, 'top' => 56.5, 'width' => 7.5],
+        ['image' => 'images/jejakkucing.jpg', 'alt' => 'Jejak Kaki Kecil', 'left' => 23.5, 'top' => 66.0, 'width' => 16.5],
+        ['image' => 'images/keranjang.jpg',   'alt' => 'Keranjang Kucing', 'left' => 4.5,  'top' => 76.0, 'width' => 13.0],
+    ],
 
     'zones' => [
-        ['id' => 'brankas', 'label' => 'Brankas', 'class' => 'safe',    'rect' => [44, 58, 9, 17], 'icon' => '🔐', 'z' => 1,
-            'look' => 'Brankas besi. Terkunci rapat.'],
-        ['id' => 'lemari',  'label' => 'Lemari',  'class' => 'cabinet', 'rect' => [38, 40, 14, 50], 'z' => 2,
-            'look' => 'Lemari ini kelihatan berat. Mungkin bisa digeser.'],
+        ['id' => 'meja_kue',        'icon' => '🍪', 'label' => 'Meja Kue'],
+        ['id' => 'jejak_lantai',    'icon' => '🐾', 'label' => 'Jejak Lantai'],
+        ['id' => 'keranjang_tidur', 'icon' => '🧺', 'label' => 'Keranjang Tidur'],
     ],
 
     'items' => [
-        ['id' => 'kunci', 'icon' => '🗝️', 'label' => 'Kunci', 'hidden' => true],
+        ['id' => 'kaca',   'image' => 'images/kacapemebsar.jpg', 'icon' => '🔎', 'label' => 'Kaca Pembesar'],
+        ['id' => 'senter', 'image' => 'images/senter.jpg',       'icon' => '🔦', 'label' => 'Senter UV'],
     ],
 
     'rules' => [
-        ['click' => 'lemari',
-            'say' => 'Lemari bergeser! Ada brankas di baliknya, dan sebuah kunci jatuh ke lantai.',
-            'move' => ['lemari', 17, 0],
-            'spawn' => 'kunci',
-            'again' => 'Lemarinya sudah digeser.'],
-
-        ['item' => 'kunci', 'zone' => 'brankas', 'win' => true],
+        [
+            'item' => 'kaca',
+            'zone' => 'meja_kue',
+            'say' => 'Ditemukan remah kue cokelat di sekitar piring dan jejak telapak kecil berbantalan empat jari.',
+            'clue' => [
+                'id' => 'm1_c1',
+                'text' => 'Terdapat remah kue cokelat dan jejak kaki kecil berjari empat di dekat meja.',
+            ],
+        ],
+        [
+            'item' => 'senter',
+            'zone' => 'jejak_lantai',
+            'say' => 'Di bawah sinar Senter UV, jejak telapak kaki berempat jari terlihat jelas mengarah ke sudut kiri kantin!',
+            'clue' => [
+                'id' => 'm1_c2',
+                'text' => 'Jejak kaki kecil mengarah lurus dari meja kantin menuju keranjang di lantai kiri.',
+            ],
+        ],
+        [
+            'item' => 'kaca',
+            'zone' => 'keranjang_tidur',
+            'say' => 'Di keranjang tidur biru ada Kucing Mochi yang sedang tertidur pulas dengan sisa remah cokelat di kumisnya!',
+            'clue' => [
+                'id' => 'm1_c3',
+                'text' => 'Kucing Mochi tertidur di keranjang biru tepat di ujung jejak kaki.',
+            ],
+        ],
     ],
 
-    'fallback' => ['Tidak cocok. Coba tempat lain.', 'Tidak terjadi apa-apa 😏'],
-    'hints' => ['Klik lemari untuk menggesernya.', 'Seret kunci dari tas bukti ke brankas.'],
-    'win' => ['title' => 'Brankas Terbuka!', 'text' => 'Kuncinya pas.', 'lesson' => 'Ini hanya demo mekanik klik dan seret.'],
+    'suspects' => [
+        [
+            'id' => 'mochi',
+            'name' => 'Kucing Mochi',
+            'photo' => 'images/kucing.jpg',
+            'role' => 'Kucing Peliharaan Sekolah',
+            'note' => 'Tidur di keranjang biru di sudut kantin.',
+            'win' => true,
+        ],
+        [
+            'id' => 'haliq',
+            'name' => 'Haliq',
+            'photo' => 'images/haliq.jpg',
+            'role' => 'Siswa Kelas 5A',
+            'note' => 'Sedang membaca buku di meja belajar.',
+            'wrong' => 'Jejak yang ditemukan adalah telapak kaki hewan kecil empat jari, bukan sepatu siswa.',
+        ],
+        [
+            'id' => 'winda',
+            'name' => 'Winda',
+            'photo' => 'images/winda.jpg',
+            'role' => 'Siswa Kelas 5A',
+            'note' => 'Sedang merapikan tas di kursi kantin.',
+            'wrong' => 'Ukuran sepatu Winda jauh lebih besar daripada jejak kecil menuju keranjang tidur.',
+        ],
+    ],
+
+    'fallback' => [
+        'Tidak ada petunjuk di titik itu dengan alat tersebut. Coba alat lain!',
+    ],
+
+    'hints' => [
+        'Seret Kaca Pembesar ke titik Meja Kue untuk memeriksa remah cokelat.',
+        'Seret Senter UV ke titik Jejak Lantai untuk melihat arah langkahnya.',
+        'Periksa Keranjang Tidur memakai Kaca Pembesar untuk melihat siapa yang tidur di dalamnya.',
+    ],
+
+    'win' => [
+        'title' => 'Kasus Terpecahkan!',
+        'text' => 'Jejak kaki empat jari mengarah ke keranjang tidur Kucing Mochi!',
+        'lesson' => 'Amati bentuk jejak dan arah langkah untuk mengenali pelakunya.',
+    ],
 ];

@@ -1,74 +1,132 @@
 <?php
 
-// Level 2 - Sendal Hilang di Lab 25
-// rect = [kiri, atas, lebar, tinggi] dalam % panggung.
+// Level 2 - Hilangnya Sepatu (dipindah dari CaseController::misiDua)
 return [
-    // Data kartu di halaman /misi. 'after' => id level yang harus selesai dulu (null = langsung terbuka).
-    // Nanti kalau level 1 sudah jadi kasus asli, ganti 'after' => 1.
     'meta' => [
         'number' => 2,
         'level' => 'sedang',
-        'icon' => '🩴',
+        'icon' => '👟',
         'subject' => 'Matematika • Ukuran cm',
-        'title' => 'Sendal Hilang di Lab 25',
-        'description' => 'Sebuah sendal tertinggal di Lab 25 dan pemiliknya tidak diketahui. Cocokkan ukuran dan bukti sebelum mengembalikannya.',
+        'title' => 'Sepatu Olahraga Rama Tertukar',
+        'description' => 'Setelah pelajaran olahraga selesai, sepatu kiri Rama tertukar di rak kelas dengan sepatu serupa namun berukuran lebih kecil.',
         'after' => null,
     ],
 
-    'title' => 'Sendal Hilang di Lab 25, Cari dan Kembalikan ke Pemiliknya',
-    'intro' => 'Ada sendal yang tertinggal di Lab 25 dan pemiliknya tidak diketahui. '
-             .'Seret benda dari tas bukti ke area di lab untuk menyelidiki, '
-             .'lalu kembalikan sendalnya ke pemilik yang benar. '
-             .'Hati-hati, tebakan asal akan ditertawakan 😏',
+    'id' => 2,
+    'bg_image' => 'images/kelas.jpg',
+    'banner_top' => 'SELIDIKI',
+    'banner_bottom' => 'MISI 02',
+    'title' => 'Hilangnya Sepatu',
+    'intro' => 'Sepatu ukuran besar tertinggal di kelas dan pemiliknya belum diketahui. '
+                       .'Seret alat bantuan dari Tas Bukti ke titik di dalam kelas untuk menyelidiki, '
+                       .'lalu kembalikan sepatunya ke pemilik yang benar!',
+    'suspect_heading' => 'Siapa Pemilik Sepatu Ini?',
+    'suspect_intro' => 'Cocokkan seluruh bukti di Buku Catatan Bukti sebelah kanan dengan profil masing-masing tersangka, lalu tentukan pemiliknya.',
 
-    'decor' => require __DIR__.'/_scenes/lab.php',
+    'props' => [
+        ['image' => 'images/alatlukis.jpg',    'alt' => 'Alat Lukis Zikri',  'left' => 45.5, 'top' => 71.5, 'width' => 10.5],
+        ['image' => 'images/buku.jpg',         'alt' => 'Buku Rama',         'left' => 80.5, 'top' => 63.5, 'width' => 20.5],
+        ['image' => 'images/botol ramuan.jpg', 'alt' => 'Botol Eksperimen',  'left' => 56.5, 'top' => 55.5, 'width' => 5.7],
+        ['image' => 'images/sepatu.jpg',       'alt' => 'Sepatu Tertinggal', 'left' => 30.5, 'top' => 62,   'width' => 7.5, 'id' => 'prop-sepatu'],
+    ],
 
     'zones' => [
-        ['id' => 'rak',        'label' => 'Rak Sepatu',  'class' => 'rack', 'rect' => [2.8, 40.8, 17.4, 54], 'icon' => '👟'],
-        ['id' => 'meja_awi',   'label' => 'Meja Awi',    'class' => 'desk', 'rect' => [23.8, 40.8, 17.4, 29.3], 'plate' => 'AWI',   'icon' => '🧪'],
-        ['id' => 'meja_zikri', 'label' => 'Meja Zikri',  'class' => 'desk', 'rect' => [42.9, 40.8, 17.4, 29.3], 'plate' => 'ZIKRI', 'icon' => '🎨'],
-        ['id' => 'meja_budi',  'label' => 'Meja Budi',   'class' => 'desk', 'rect' => [61.9, 40.8, 17.4, 29.3], 'plate' => 'BUDI',  'icon' => '📚'],
-        ['id' => 'cctv',       'label' => 'Layar CCTV',  'class' => 'overlay', 'rect' => [36, 4, 22, 27]],
-        ['id' => 'kolong',     'label' => 'Kolong Meja', 'class' => 'shadow',  'rect' => [24, 72, 55, 21.8]],
+        ['id' => 'cctv',      'icon' => '📋', 'label' => 'Papan Mading'],
+        ['id' => 'rak',       'icon' => '🗄️', 'label' => 'Lemari Kelas'],
+        ['id' => 'meja_guru', 'icon' => '🧪', 'label' => 'Meja Guru'],
+        ['id' => 'meja_awi',  'icon' => '🎒', 'label' => 'Meja Awi'],
+        ['id' => 'kolong',    'icon' => '🎨', 'label' => 'Meja Zikri'],
+        ['id' => 'meja_budi', 'icon' => '📚', 'label' => 'Meja Rama'],
     ],
 
     'items' => [
-        ['id' => 'kaca',   'icon' => '🔍', 'label' => 'Kaca Pembesar'],
-        ['id' => 'senter', 'icon' => '🔦', 'label' => 'Senter UV'],
-        ['id' => 'piket',  'icon' => '📋', 'label' => 'Buku Piket'],
-        ['id' => 'tisu',   'icon' => '🧻', 'label' => 'Tisu'],
-        ['id' => 'sandal', 'icon' => '🩴', 'label' => 'Sendal', 'hidden' => true],
+        ['id' => 'kaca',   'image' => 'images/kacapemebsar.jpg', 'icon' => '🔍', 'label' => 'Kaca Pembesar'],
+        ['id' => 'senter', 'image' => 'images/senter.jpg',       'icon' => '🔦', 'label' => 'Senter UV'],
+        ['id' => 'piket',  'image' => 'images/bukupiket.jpg',    'icon' => '📋', 'label' => 'Buku Piket'],
+        ['id' => 'tisu',   'image' => 'images/tisu.jpg',         'icon' => '🧻', 'label' => 'Tisu'],
     ],
 
-    // Jenis rule:
-    //  drop  : 'item' diseret ke 'zone'
-    //  click : 'click' => id zone
-    // Efek: say, clue, spawn (munculkan item), reveal/hide (zone), move [zone, dx, dy], flag, consume, win
     'rules' => [
-        ['item' => 'kaca', 'zone' => 'kolong',
-            'say' => 'Ketemu! Sendal jepit di kolong meja. Ukurannya 42 dan ada bekas cat biru di solnya.',
-            'spawn' => 'sandal',
-            'clue' => ['id' => 'c1', 'text' => 'Sendalnya ukuran 42 dan ada bekas cat biru di sol.']],
+        [
+            'item' => 'kaca',
+            'zone' => 'rak',
+            'say' => 'Sepatu ukuran 42 di dekat lemari diperiksa: ada bekas cat biru di solnya!',
+            'clue' => [
+                'id' => 'c1',
+                'text' => 'Sepatu ukuran 42 dekat lemari memiliki bekas cat biru di sol.',
+            ],
+        ],
+        [
+            'item' => 'senter',
+            'zone' => 'rak',
+            'say' => 'Tulisan UV muncul di lemari: daftar ukuran sepatu. Awi 39, Zikri 40, Rama 42.',
+            'clue' => [
+                'id' => 'c2',
+                'text' => 'Ukuran sepatu: Awi 39, Zikri 40, Rama 42.',
+            ],
+        ],
+        [
+            'item' => 'piket',
+            'zone' => 'cctv',
+            'say' => 'Buku piket di papan mading cocok: hari ini hanya Rama yang praktik mengecat di kelas.',
+            'clue' => [
+                'id' => 'c3',
+                'text' => 'Hanya Rama yang praktik mengecat di kelas hari ini.',
+            ],
+        ],
+        [
+            'item' => 'tisu',
+            'zone' => 'meja_guru',
+            'say' => 'Meja guru sudah dilap bersih di dekat botol eksperimen.',
+        ],
+        [
+            'item' => 'kaca',
+            'zone' => 'meja_awi',
+            'requires' => ['c1', 'c2', 'c3'],
+            'need' => 'Periksa dulu sepatunya di Lemari Kelas dan kumpulkan semua petunjuk!',
+            'say' => 'Awi memakai ukuran 39, bukan 42. Sepatu itu bukan milik Awi.',
+        ],
+        [
+            'item' => 'kaca',
+            'zone' => 'kolong',
+            'requires' => ['c1', 'c2', 'c3'],
+            'need' => 'Periksa dulu sepatunya di Lemari Kelas dan kumpulkan semua petunjuk!',
+            'say' => 'Zikri memakai ukuran 40 dan tidak mengecat hari ini.',
+        ],
+        [
+            'item' => 'kaca',
+            'zone' => 'meja_budi',
+            'requires' => ['c1', 'c2', 'c3'],
+            'need' => 'Kumpulkan dulu ke-3 petunjuk (Kaca Pembesar & Senter UV di Lemari Kelas, Buku Piket di Papan Mading) sebelum memeriksa meja pemiliknya!',
+            'say' => 'Semua bukti cocok dengan Rama! Sekarang klik tombol Periksa & Pilih Tersangka untuk menuntaskan kasus.',
+        ],
+    ],
 
-        ['item' => 'senter', 'zone' => 'rak',
-            'say' => 'Tulisan UV muncul di rak: daftar ukuran sepatu. Awi 39, Zikri 40, Budi 42.',
-            'clue' => ['id' => 'c2', 'text' => 'Ukuran sepatu: Awi 39, Zikri 40, Budi 42.']],
-
-        ['item' => 'piket', 'zone' => 'cctv',
-            'say' => 'Buku piket dan CCTV cocok: hari ini hanya Budi yang praktik mengecat di Lab 25.',
-            'clue' => ['id' => 'c3', 'text' => 'Hanya Budi yang praktik mengecat di Lab 25 hari ini.']],
-
-        ['item' => 'sandal', 'zone' => 'meja_awi', 'requires' => ['c2', 'c3'],
-            'need' => 'Mengembalikan tanpa memeriksa itu ceroboh, Detektif 😏',
-            'say' => 'Awi mencoba sendalnya: kebesaran. Ukuran Awi 39, bukan 42.'],
-
-        ['item' => 'sandal', 'zone' => 'meja_zikri', 'requires' => ['c2', 'c3'],
-            'need' => 'Kamu cuma menebak pemiliknya, ya? 😏',
-            'say' => 'Zikri bilang itu bukan miliknya. Ukurannya 40 dan ia tidak pernah kena cat.'],
-
-        ['item' => 'sandal', 'zone' => 'meja_budi', 'requires' => ['c1', 'c2', 'c3'],
-            'need' => 'Kembalikan ke pemilik tanpa bukti? Kumpulkan dulu petunjuknya 😏',
-            'win' => true],
+    'suspects' => [
+        [
+            'id' => 'awi',
+            'name' => 'Awi',
+            'photo' => 'images/awi.jpg',
+            'role' => 'Siswa Kelas 5A',
+            'note' => 'Duduk di meja barisan kiri.',
+            'wrong' => 'Ukuran sepatu Awi adalah 39, sedangkan sepatu yang tertinggal berukuran 42.',
+        ],
+        [
+            'id' => 'zikri',
+            'name' => 'Zikri',
+            'photo' => 'images/zikri.jpg',
+            'role' => 'Siswa Kelas 5A',
+            'note' => 'Suka melukis di kelas.',
+            'wrong' => 'Ukuran sepatu Zikri 40 dan menurut buku piket hari ini ia tidak praktik mengecat.',
+        ],
+        [
+            'id' => 'rama',
+            'name' => 'Rama',
+            'photo' => 'images/rama.jpg',
+            'role' => 'Siswa Kelas 5A',
+            'note' => 'Duduk di meja barisan kanan.',
+            'win' => true,
+        ],
     ],
 
     'fallback' => [
@@ -80,14 +138,14 @@ return [
     ],
 
     'hints' => [
-        'Sendalnya belum ketemu. Coba periksa tempat yang jarang dilirik.',
-        'Ukuran sendal bisa dicocokkan dengan daftar ukuran sepatu milik tersangka.',
-        'Ada lebih dari satu orang yang mungkin cocok ukurannya. Cari bukti yang membedakan.',
+        'Sepatunya belum ketemu! Seret Kaca Pembesar ke titik Lemari Kelas untuk memeriksa sepatu.',
+        'Ukuran sepatu bisa dicocokkan dengan daftar di Lemari Kelas memakai Senter UV.',
+        'Periksa catatan di Papan Mading memakai Buku Piket untuk melihat siapa yang mengecat hari ini.',
     ],
 
     'win' => [
         'title' => 'Kasus Terpecahkan!',
-        'text' => 'Sendal itu milik Budi. Ukurannya 42, ada bekas cat biru, dan hanya dia yang mengecat di Lab 25 hari itu.',
+        'text' => 'Sepatu itu milik Rama. Ukurannya 42, ada bekas cat biru, dan hanya dia yang mengecat di kelas hari itu.',
         'lesson' => 'Satu petunjuk saja belum cukup untuk menyimpulkan. '
                   .'Cocokkan beberapa bukti sekaligus, lalu pastikan hanya satu kandidat yang memenuhi semuanya.',
     ],

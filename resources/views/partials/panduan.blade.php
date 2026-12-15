@@ -17,43 +17,43 @@
             <li class="pg-step">
                 <span class="pg-num">1</span>
                 <span class="pg-icon">🪪</span>
-                <h3>Buat Kartu Detektif</h3>
-                <p>Masuk dengan akun Google, lalu isi nama dan foto untuk membuat kartu detektifmu.</p>
+                <h3>Buat Kartu Detektif!!</h3>
+                <p>Masuk dengan akun Google, lalu isi nama dan foto untuk membuat kartu detektifmu </p>
             </li>
 
             <li class="pg-step">
                 <span class="pg-num">2</span>
                 <span class="pg-icon">🗂️</span>
                 <h3>Pilih Berkas Misi</h3>
-                <p>Buka menu Berkas Misi, lalu pilih kasus yang belum terkunci di papan quest.</p>
+                <p>Buka menu Berkas Misi, lalu pilih kasus yang belum terkunci di papan quest dan selesaikan!.</p>
             </li>
 
             <li class="pg-step">
                 <span class="pg-num">3</span>
-                <span class="pg-icon">🎒</span>
-                <h3>Seret Bukti</h3>
-                <p>Ambil benda dari Tas Bukti, lalu seret ke titik di gambar lab untuk memeriksanya.</p>
+                <span class="pg-icon">>>>>!!!</span>
+                <h3>Cari Bukti!</h3>
+                <p>Ambil Alat Detektif mu dan cari bukti di TKP!</p>
             </li>
 
             <li class="pg-step">
                 <span class="pg-num">4</span>
                 <span class="pg-icon">📓</span>
-                <h3>Catat Petunjuk</h3>
-                <p>Setiap temuan masuk ke Buku Catatan. Baca baik-baik dan hubungkan satu sama lain.</p>
+                <h3>Catat Petunjuk dan hubungkan buktinya!</h3>
+                <p>Setiap temuan masuk ke Buku Catatan, Baca dan hubungkan satu sama lain!</p>
             </li>
 
             <li class="pg-step">
                 <span class="pg-num">5</span>
                 <span class="pg-icon">💡</span>
-                <h3>Butuh Bantuan?</h3>
-                <p>Kalau buntu, tekan tombol Petunjuk. Tapi coba pikirkan dulu sebelum menekannya.</p>
+                <h3>Kebingungan?</h3>
+                <p>Kalau masih kebingungan, coba gunakan clue yang tersedia!</p>
             </li>
 
             <li class="pg-step">
                 <span class="pg-num">6</span>
                 <span class="pg-icon">🏅</span>
                 <h3>Pecahkan Kasus</h3>
-                <p>Kalau buktinya sudah cukup, serahkan jawabanmu ke tempat yang tepat dan kasus pun selesai.</p>
+                <p>Kalau buktinya sudah cukup, Tangkap suspect yang benar!</p>
             </li>
         </ol>
 
