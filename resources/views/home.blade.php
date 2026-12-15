@@ -40,17 +40,10 @@
                         👁 CATATAN TINTA TAK TERLIHAT:
                     </strong>
                     Nyalakan Senter UV di pojok kanan atas untuk membaca pesan rahasia ini:
-                    <span class="kdc-secret">[PESAN RAHASIA DUMMY: kode sandi markas 1234]</span>
+                    <span class="kdc-secret">19-5-12-1-13-1-20 / 20-5-12-1-8 / 13-5-14-10-1-4-9 / 2-5-20-1 / 20-5-19-20-5-18 / 11-1-13-9</span>
+                    <span class="kdc-secret">PECAHKAN KODE BERIKUT DI MESIN SANDI</span>
                 </div>
 
-                {{-- [LINK] Dua tombol aksi --}}
-                <div class="kdc-actions">
-                    <a href="{{ route('cases.index') }}" class="kdc-btn kdc-btn-dark">Buka Berkas Misi</a>
-                    <a href="{{ route('masuk.form') }}" class="kdc-btn kdc-btn-red kdc-btn-with-icon">
-                        <img src="{{ asset('images/kartu.jpg') }}" alt="Kartu Detektif" class="kdc-btn-icon js-home-clean" draggable="false">
-                        <span>Buat Kartu Detektif</span>
-                    </a>
-                </div>
             </div>
 
             {{-- ========== KOLOM KANAN: KARTU LENCANA ========== --}}
