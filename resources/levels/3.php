@@ -28,9 +28,9 @@ return [
     ],
 
     'zones' => [
-        ['id' => 'tas_lorong',     'icon' => ' ', 'label' => 'Tas Ransel'],
-        ['id' => 'catatan_lorong', 'icon' => ' ', 'label' => 'Buku & Kacamata'],
-        ['id' => 'hp_lorong',      'icon' => ' ', 'label' => 'Ponsel Pintar'],
+        ['id' => 'tas_lorong',     'icon' => '🎒', 'label' => 'Tas Ransel'],
+        ['id' => 'catatan_lorong', 'icon' => '👓', 'label' => 'Buku & Kacamata'],
+        ['id' => 'hp_lorong',      'icon' => '📱', 'label' => 'Ponsel Pintar'],
     ],
 
     'items' => [
@@ -42,7 +42,7 @@ return [
         [
             'item' => 'kaca',
             'zone' => 'tas_lorong',
-            'say' => 'Tas biru ini dihiasi pin bintang kuning, pin kucing pink, dan gantungan hati merah bertuliskan inisial C!',
+            'say' => 'Tas biru ini dihiasi pin bintang kuning, pin kucing pink',
             'clue' => [
                 'id' => 'm3_c1',
                 'text' => 'Tas ransel biru berpin kucing pink & gantungan hati bertuliskan inisial huruf C.',
@@ -51,7 +51,7 @@ return [
         [
             'item' => 'kaca',
             'zone' => 'catatan_lorong',
-            'say' => 'Di atas buku catatan oranye tergeletak kacamata minus bingkai bulat dan catatan jadwal klub musik.',
+            'say' => 'Di atas buku catatan oranye ada catatan jadwal musik dan kacamata',
             'clue' => [
                 'id' => 'm3_c2',
                 'text' => 'Pemiliknya memakai kacamata minus dan mengikuti klub musik.',
@@ -60,10 +60,10 @@ return [
         [
             'item' => 'senter',
             'zone' => 'hp_lorong',
-            'say' => 'Di bawah sinar Senter UV, layar ponsel menampilkan wallpaper pink-biru dan daftar putar lagu favorit!',
+            'say' => 'Di bawah sinar Senter UV, dari sinar uv, ada wallpaper wanita dengan playlist musiknya',
             'clue' => [
                 'id' => 'm3_c3',
-                'text' => 'Ponsel berwallpaper pink-biru berisi daftar putar lagu (playlist musik).',
+                'text' => 'Ponsel berwallpaper pink-biru berisi daftar putar lagu (playlist musik) serta notifikasi pesan dari klub',
             ],
         ],
     ],

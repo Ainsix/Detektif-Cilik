@@ -1,114 +1,101 @@
 <?php
 
-// Level 1 - Misteri Kue Cokelat Hilang (dipindah dari CaseController::misiSatu)
 return [
-    // Data kartu di halaman /misi. 'after' => nomor level yang harus selesai dulu (null = langsung terbuka).
-    'meta' => [
-        'number' => 1,
-        'level' => 'mudah',
-        'icon' => '🐾',
-        'subject' => 'IPA • Ciri Hewan',
-        'title' => 'Misteri Kue Cokelat Hilang',
-        'description' => 'Sepiring kue cokelat di meja dapur berkurang satu potong. Ditemukan remah kue dan jejak kaki kecil menuju keranjang tidur.',
-        'after' => null,
-    ],
-
     'id' => 1,
-    'bg_image' => 'images/kantin.jpg',
+    'title' => 'Misteri Bekal di Kantin Sekolah',
     'banner_top' => 'SELIDIKI',
     'banner_bottom' => 'MISI 01',
-    'title' => 'Misteri Kue Cokelat Hilang',
-    'intro' => 'Sepiring kue cokelat di meja kantin berkurang satu potong. Seret alat bantu dari Tas Bukti ke titik di kantin untuk memeriksa remah kue, jejak lantai, dan keranjang kucing!',
-    'suspect_heading' => 'Siapa yang Mengambil Kue Cokelat?',
-    'suspect_intro' => 'Cocokkan petunjuk di Buku Catatan Bukti sebelah kanan dengan profil masing-masing tersangka.',
-
-    'props' => [
-        ['image' => 'images/kue.jpg',         'alt' => 'Kue Cokelat',      'left' => 45.0, 'top' => 55.5, 'width' => 5.5],
-        ['image' => 'images/jejakkucing.jpg', 'alt' => 'Jejak Kaki Kecil', 'left' => 23.5, 'top' => 66.0, 'width' => 16.5],
-        ['image' => 'images/keranjang.jpg',   'alt' => 'Keranjang Kucing', 'left' => 4.5,  'top' => 76.0, 'width' => 13.0],
-    ],
+    'bg_image' => 'images/kantin.jpg',
+    'intro' => 'Sepotong bolu cokelat milik Raka hilang dari meja kantin saat jam istirahat. Di lantai sekitar meja terdapat bekas tetesan cairan samar, dan di sudut ruangan terdapat sebuah keranjang istirahat. Periksa setiap titik untuk mencatat bukti yang ada.',
 
     'zones' => [
-        ['id' => 'meja_kue',        'icon' => ' ', 'label' => 'Meja Kue'],
-        ['id' => 'jejak_lantai',    'icon' => ' ', 'label' => 'Jejak Lantai'],
-        ['id' => 'keranjang_tidur', 'icon' => ' ', 'label' => 'Keranjang Tidur'],
+        [
+            'id' => 'meja_kue',
+            'label' => 'Meja Bekal Kantin',
+            'icon' => '',
+        ],
+        [
+            'id' => 'jejak_lantai',
+            'label' => 'Lantai Dekat Meja',
+            'icon' => '',
+        ],
+        [
+            'id' => 'keranjang_tidur',
+            'label' => 'Keranjang Sudut Kantin',
+            'icon' => '',
+        ],
     ],
 
     'items' => [
-        ['id' => 'kaca',   'image' => 'images/kacapemebsar.jpg', 'icon' => '🔎', 'label' => 'Kaca Pembesar'],
-        ['id' => 'senter', 'image' => 'images/senter.jpg',       'icon' => '🔦', 'label' => 'Senter UV'],
+        [
+            'id' => 'kaca_pembesar',
+            'label' => 'Kaca Pembesar',
+            'image' => 'images/kacapemebsar.jpg',
+        ],
+        [
+            'id' => 'senter_uv',
+            'label' => 'Senter UV',
+            'image' => 'images/senteruv.jpg',
+        ],
+        [
+            'id' => 'buku_catatan',
+            'label' => 'Buku Catatan',
+            'image' => 'images/buku bukti.jpg',
+        ],
     ],
 
     'rules' => [
         [
-            'item' => 'kaca',
+            'item' => 'kaca_pembesar',
             'zone' => 'meja_kue',
-            'say' => 'Ditemukan remah kue cokelat di sekitar piring dan jejak telapak kecil berbantalan empat jari.',
+            'say' => 'Tutup kotak bekal dibuka dari sisi kiri dan remah bolu menumpuk di bagian kiri meja. Di tepi meja juga tersangkut seutas benang kuning.',
             'clue' => [
-                'id' => 'm1_c1',
-                'text' => 'Terdapat remah kue cokelat dan jejak kaki kecil berjari empat di dekat meja.',
+                'id' => 'm1_bukti_1',
+                'text' => 'Catatan 01 (Meja Bekal): Bekas bukaan tutup kotak dan tumpukan remah berada di sisi kiri meja (indikasi pengguna tangan kiri). Ditemukan seutas benang kain berwarna kuning pada tepi meja.',
             ],
         ],
         [
-            'item' => 'senter',
+            'item' => 'senter_uv',
             'zone' => 'jejak_lantai',
-            'say' => 'Di bawah sinar Senter UV, jejak telapak kaki berempat jari terlihat jelas mengarah ke sudut kiri kantin!',
+            'say' => 'Sorotan sinar UV memperlihatkan bercak cairan manis beraroma jeruk yang mengering di lantai, membentuk jalur langkah dari meja menuju keranjang sudut.',
             'clue' => [
-                'id' => 'm1_c2',
-                'text' => 'Jejak kaki kecil mengarah lurus dari meja kantin menuju keranjang di lantai kiri.',
+                'id' => 'm1_bukti_2',
+                'text' => 'Catatan 02 (Lantai Kantin): Bercak cairan sirup jeruk berpendar di bawah sinar UV, mengarah dari meja bekal menuju keranjang di sudut kantin.',
             ],
         ],
         [
-            'item' => 'kaca',
+            'item' => 'kaca_pembesar',
             'zone' => 'keranjang_tidur',
-            'say' => 'Di keranjang tidur biru ada Kucing Mochi yang sedang tertidur pulas dengan sisa remah cokelat di kumisnya!',
+            'requires' => ['m1_bukti_2'],
+            'need' => 'Periksa dulu jejak cairan di lantai memakai Senter UV untuk mengetahui arah langkahnya.',
+            'say' => 'Di pinggir keranjang ditemukan tisu bekas lap sirup jeruk dan beberapa helai bulu halus berwarna oranye-putih.',
             'clue' => [
-                'id' => 'm1_c3',
-                'text' => 'Kucing Mochi tertidur di keranjang biru tepat di ujung jejak kaki.',
+                'id' => 'm1_bukti_3',
+                'text' => 'Catatan 03 (Keranjang Sudut): Ditemukan tisu bekas noda sirup jeruk dan helai bulu halus berwarna oranye-putih di tepi keranjang.',
             ],
         ],
-    ],
-
-    'suspects' => [
         [
-            'id' => 'mochi',
-            'name' => 'Kucing Mochi',
-            'photo' => 'images/kucing.jpg',
-            'role' => 'Kucing Peliharaan Sekolah',
-            'note' => 'Tidur di keranjang biru di sudut kantin.',
-            'win' => true,
+            'item' => 'buku_catatan',
+            'zone' => 'meja_kue',
+            'requires' => ['m1_bukti_1', 'm1_bukti_3'],
+            'need' => 'Kumpulkan bukti dari meja bekal dan keranjang sudut terlebih dahulu sebelum menyusun catatan.',
+            'say' => 'Seluruh temuan sudah dicatat. Cocokkan ciri tangan kiri, benang kuning, minuman jeruk, dan bulu kucing oranye dengan profil tersangka.',
+            'clue' => [
+                'id' => 'm1_bukti_4',
+                'text' => 'Catatan 04 (Kesimpulan Sementara): Pelaku menggunakan tangan kiri, mengenakan pakaian berunsur kuning, membawa minuman sirup jeruk, dan berinteraksi dengan kucing oranye.',
+            ],
         ],
-        [
-            'id' => 'haliq',
-            'name' => 'Haliq',
-            'photo' => 'images/haliq.jpg',
-            'role' => 'Siswa Kelas 5A',
-            'note' => 'Sedang membaca buku di meja belajar.',
-            'wrong' => 'Jejak yang ditemukan adalah telapak kaki hewan kecil empat jari, bukan sepatu siswa.',
-        ],
-        [
-            'id' => 'winda',
-            'name' => 'Winda',
-            'photo' => 'images/winda.jpg',
-            'role' => 'Siswa Kelas 5A',
-            'note' => 'Sedang merapikan tas di kursi kantin.',
-            'wrong' => 'Ukuran sepatu Winda jauh lebih besar daripada jejak kecil menuju keranjang tidur.',
-        ],
-    ],
-
-    'fallback' => [
-        'Tidak ada petunjuk di titik itu dengan alat tersebut. Coba alat lain!',
     ],
 
     'hints' => [
-        'Seret Kaca Pembesar ke titik Meja Kue untuk memeriksa remah cokelat.',
-        'Seret Senter UV ke titik Jejak Lantai untuk melihat arah langkahnya.',
-        'Periksa Keranjang Tidur memakai Kaca Pembesar untuk melihat siapa yang tidur di dalamnya.',
+        'Periksa kondisi kotak bekal di meja kantin memakai Kaca Pembesar.',
+        'Sorot permukaan lantai di sekitar meja memakai Senter UV.',
+        'Periksa tepi keranjang di sudut kantin dengan Kaca Pembesar setelah melihat arah jejak lantai.',
+        'Gunakan Buku Catatan di meja kantin untuk menyusun kesimpulan bukti.',
     ],
 
-    'win' => [
-        'title' => 'Kasus Terpecahkan!',
-        'text' => 'Jejak kaki empat jari mengarah ke keranjang tidur Kucing Mochi!',
-        'lesson' => 'Amati bentuk jejak dan arah langkah untuk mengenali pelakunya.',
+    'fallback' => [
+        'Tidak ditemukan tanda yang relevan dengan alat ini di titik tersebut.',
+        'Coba periksa bagian lain atau gunakan alat yang lebih sesuai.',
     ],
 ];

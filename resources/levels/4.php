@@ -41,7 +41,7 @@ return [
         [
             'item' => 'kaca',
             'zone' => 'kue_tamu',
-            'say'  => 'Aha! Potongan kue diambil rapi pakai sendok kecil, dan di tepi piring tersangkut jepit rambut motif kotak-kotak hitam-putih!',
+            'say'  => 'ada jepit rambut di tepi piring kue',
             'clue' => [
                 'id'   => 'm4_c1',
                 'text' => 'Bukti 1 (Piring Kue): Ditemukan jepit rambut kecil motif kotak-kotak hitam-putih di tepi piring.',
@@ -50,7 +50,7 @@ return [
         [
             'item' => 'senter',
             'zone' => 'kue_tamu',
-            'say'  => 'Di bawah sinar Senter UV, terlihat tetesan krim stroberi bercahaya mengarah ke atas lemari buku sebelah kanan tempat Jam Tangan diletakkan!',
+            'say'  => 'Di bawah sinar Senter UV, keliatan tetesan krim stroberi bercahaya mengarah ke atas lemari buku sebelah kanan tempat Jam Tangan diletakkan!',
             'clue' => [
                 'id'   => 'm4_c2',
                 'text' => 'Bukti 2 (Jejak UV): Tetesan krim stroberi mengarah dari meja kue menuju atas lemari buku kanan.',

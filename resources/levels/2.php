@@ -68,10 +68,10 @@ return [
         [
             'item' => 'piket',
             'zone' => 'cctv',
-            'say' => 'Buku piket di papan mading cocok: hari ini hanya Rama yang praktik mengecat di kelas.',
+            'say' => 'Hari ini Rama dan Zikri yang praktik mengecat di kelas terakhir.',
             'clue' => [
                 'id' => 'c3',
-                'text' => 'Hanya Rama yang praktik mengecat di kelas hari ini.',
+                'text' => 'zikri pulang lebih dulu dari rama',
             ],
         ],
         [
