@@ -1,5 +1,6 @@
 (() => {
     const L = window.LEVEL;
+    if (!L) return;
     const $ = (s) => document.querySelector(s);
     const stage = $("#stage"),
         sayBox = $("#say"),
@@ -219,4 +220,90 @@
 
     renderBag();
     talk(L.intro || "");
+    
 })();
+
+// =====================================================
+// MESIN SANDI (A=1 ... Z=26)
+// =====================================================
+document.addEventListener('DOMContentLoaded', function () {
+    var inTeks = document.getElementById('msInTeks');
+    var outAngka = document.getElementById('msOutAngka');
+    var inAngka = document.getElementById('msInAngka');
+    var outTeks = document.getElementById('msOutTeks');
+    if (!inTeks || !inAngka) return; // bukan halaman sandi
+
+    // "ambatukam" -> "1-13-2-1-20-21-11-1-13"; antarkata dipisah " / "
+    function keAngka(teks) {
+        return teks
+            .toUpperCase()
+            .split(/\s+/)
+            .map(function (kata) {
+                return kata
+                    .split('')
+                    .filter(function (h) { return h >= 'A' && h <= 'Z'; })
+                    .map(function (h) { return h.charCodeAt(0) - 64; })
+                    .join('-');
+            })
+            .filter(Boolean)
+            .join('  /  ');
+    }
+
+    // "15-25-5-14" -> "OYEN"; pisahkan kata dengan "/"
+    function keTeks(kode) {
+        return kode
+            .split('/')
+            .map(function (kata) {
+                return kata
+                    .split(/[\s,\-]+/)
+                    .filter(Boolean)
+                    .map(function (n) {
+                        var x = parseInt(n, 10);
+                        return x >= 1 && x <= 26 ? String.fromCharCode(64 + x) : '?';
+                    })
+                    .join('');
+            })
+            .filter(Boolean)
+            .join(' ');
+    }
+
+    inTeks.addEventListener('input', function () {
+        outAngka.textContent = keAngka(inTeks.value) || '...';
+    });
+
+    inAngka.addEventListener('input', function () {
+        outTeks.textContent = keTeks(inAngka.value) || '...';
+    });
+});
+
+// =====================================================
+// SENTER UV (aktif di semua halaman)
+// =====================================================
+document.addEventListener('DOMContentLoaded', function () {
+    var tombol = document.getElementById('uvToggle');
+    if (!tombol) return;
+
+    var nyala = false;
+    try {
+        nyala = localStorage.getItem('uv') === '1';
+    } catch (e) {}
+
+    function terapkan() {
+        document.body.classList.toggle('uv-on', nyala);
+        tombol.classList.toggle('on', nyala);
+        tombol.setAttribute('aria-pressed', nyala ? 'true' : 'false');
+
+        var status = document.getElementById('uvState');
+        if (status) status.textContent = nyala ? 'NYALA' : 'MATI';
+    }
+
+    terapkan();
+
+    tombol.addEventListener('click', function () {
+        nyala = !nyala;
+        terapkan();
+        try {
+            localStorage.setItem('uv', nyala ? '1' : '0');
+        } catch (e) {}
+    });
+});
