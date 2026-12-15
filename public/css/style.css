@@ -2332,6 +2332,261 @@ details[open] > summary > .pb-arrow {
 }
 
 
+/* =========================================
+   13. DETECTIVE CARD + KOLEKSI LENCANA
+========================================= */
+
+.sa-stage {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    min-height: 650px;
+    margin: 0 auto;
+}
+
+/* Checkbox disembunyikan */
+.sa-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Kertas koleksi lencana di belakang */
+.sa-badge-paper {
+    position: absolute;
+    top: 35px;
+    right: 10px;
+    width: 440px;
+    min-height: 480px;
+    padding: 22px 18px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0,0,0,.025) 0 2px,
+            transparent 2px 5px
+        ),
+        #eee3c7;
+    color: #282016;
+    border: 8px solid #c49b5d;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px rgba(0,0,0,.5);
+    transform: rotate(2deg);
+    z-index: 1;
+    font-family: 'Courier Prime', monospace;
+}
+
+/* Judul koleksi */
+.sa-badge-header {
+    padding: 10px;
+    margin-bottom: 22px;
+    background: #292017;
+    color: #e9c477;
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Grid lencana */
+.sa-badge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+/* Kotak setiap lencana */
+.sa-badge-item {
+    min-height: 110px;
+    padding: 10px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(255,255,255,.3);
+    border: 1px solid rgba(80,60,30,.2);
+    border-radius: 6px;
+    gap: 5px;
+}
+
+/* Ikon lencana */
+.sa-badge-icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 2rem;
+}
+
+/* Lencana yang sudah diperoleh */
+.sa-badge-item.earned .sa-badge-icon {
+    background: #4c351b;
+    border: 3px solid #d6a84e;
+    box-shadow: 0 0 12px rgba(212,166,66,.5);
+}
+
+.sa-badge-item.earned .sa-badge-name {
+    color: #51391b;
+    font-weight: bold;
+}
+
+/* Lencana terkunci */
+.sa-badge-item.locked .sa-badge-icon {
+    background: #282522;
+    border: 3px solid #777064;
+    filter: grayscale(1);
+    opacity: .6;
+}
+
+.sa-badge-item.locked .sa-badge-name {
+    color: #82796a;
+}
+
+/* Nama lencana */
+.sa-badge-name {
+    font-size: .72rem;
+    font-weight: bold;
+}
+
+.sa-badge-item small {
+    font-size: .65rem;
+    color: #81715a;
+}
+
+/* Tulisan bawah */
+.sa-badge-footer {
+    margin-top: 22px;
+    font-family: 'Special Elite', monospace;
+    font-style: italic;
+    font-size: .85rem;
+    text-align: center;
+    color: #75603d;
+}
+
+/* Detective Card */
+.sa-card-front {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    width: 440px;
+    z-index: 2;
+    transform: translateX(-50%) rotate(-1.5deg);
+    transition: transform .8s cubic-bezier(.22,.8,.25,1);
+}
+
+/* Ketika tombol ditekan, card bergeser ke kiri */
+#toggleLencana:checked ~ .sa-card-front {
+    transform: translateX(calc(-50% - 190px)) rotate(-1.5deg);
+}
+
+/* Progress misi */
+.sa-progress-title {
+    margin-top: 12px;
+    padding: 4px 8px;
+    background: #24201b;
+    color: #f1dfb8;
+    font-family: 'Special Elite', monospace;
+    font-size: .72rem;
+}
+
+.sa-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 5px;
+    font-family: 'Special Elite', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.sa-progress-track {
+    flex: 1;
+    height: 10px;
+    overflow: hidden;
+    background: #34302a;
+    border-radius: 20px;
+}
+
+.sa-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #bd8733, #f0c76a);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+/* Tombol Cek Lencana */
+.sa-check-button {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    z-index: 5;
+    display: inline-block;
+    padding: 12px 24px;
+    background: #30251b;
+    border: 2px solid #c39a52;
+    border-radius: 8px;
+    color: #edc875;
+    font-family: 'Special Elite', monospace;
+    font-size: .85rem;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: background .3s, color .3s;
+    white-space: nowrap;
+}
+
+.sa-check-button:hover {
+    background: #c39a52;
+    color: #21180f;
+}
+
+.sa-close-text {
+    display: none;
+}
+
+#toggleLencana:checked ~ .sa-check-button .sa-open-text {
+    display: none;
+}
+
+#toggleLencana:checked ~ .sa-check-button .sa-close-text {
+    display: inline;
+}
+
+/* Responsif */
+@media (max-width: 700px) {
+    .sa-stage {
+        min-height: 760px;
+    }
+
+    .sa-card-front {
+        width: min(440px, 94%);
+        top: 20px;
+    }
+
+    .sa-badge-paper {
+        top: 300px;
+        right: 2%;
+        width: 88%;
+        min-height: 380px;
+    }
+
+    #toggleLencana:checked ~ .sa-card-front {
+        transform: translateX(-85%) rotate(-1.5deg);
+    }
+
+    .sa-check-button {
+        bottom: 5px;
+    }
+
+    .sa-badge-grid {
+        gap: 8px;
+    }
+
+    .sa-badge-item {
+        min-height: 90px;
+    }
+}
+
 /* ---------- Formulir (gaya kartu Agen Rahasia) ---------- */
 
 .sa-label {
@@ -2442,4 +2697,239 @@ details[open] > summary > .pb-arrow {
     color: #5a5446;
     font-size: .75rem;
     text-align: center;
+}
+
+/* ---------- Beranda: statistik, misi, lencana ---------- */
+
+.hb {
+    margin-top: 40px;
+    font-family: 'Courier Prime', monospace;
+    color: #e5e7eb;
+}
+
+.hb-heading {
+    margin: 40px 0 20px;
+    color: #d9a441;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+/* Statistik */
+.hb-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hb-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px;
+    background: #0f1420;
+    border: 2px solid #d9a441;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .4);
+}
+
+.hb-stat-label {
+    color: #9ca3af;
+    font-size: .68rem;
+    letter-spacing: 3px;
+}
+
+.hb-stat-value {
+    color: #f3f4f6;
+    font-family: 'Special Elite', monospace;
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.hb-stat-value small {
+    color: #6b7280;
+    font-size: 1.2rem;
+}
+
+.hb-rank {
+    color: #d9a441;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+.hb-bar {
+    height: 8px;
+    background: #1c1e2a;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.hb-bar i {
+    display: block;
+    height: 100%;
+    background: repeating-linear-gradient(-60deg, #d9a441 0 10px, #b98a2f 10px 20px);
+    transition: width .6s;
+}
+
+/* Misi untukmu */
+.hb-missions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.hb-note {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 22px 20px;
+    background:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, .04) 0 2px, transparent 2px 5px),
+        radial-gradient(ellipse at center, #eee3c6 0%, #d9ccaa 100%);
+    color: #1a1a1a;
+    border-radius: 4px;
+    box-shadow: 3px 6px 12px rgba(0, 0, 0, .45);
+    transform: rotate(var(--r, 0deg));
+    transition: transform .2s;
+}
+
+.hb-note:nth-child(3n + 1) { --r: -1.5deg; }
+.hb-note:nth-child(3n + 2) { --r: 1deg; }
+.hb-note:nth-child(3n)     { --r: -.8deg; }
+
+.hb-note:hover {
+    transform: rotate(0) translateY(-6px);
+}
+
+.hb-pin {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle at 35% 30%, #ff8a8a, #b02a2a 60%, #660000);
+    border-radius: 50%;
+    box-shadow: 0 3px 4px rgba(0, 0, 0, .4);
+}
+
+.hb-note-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.hb-no { color: #a52a2a; }
+
+.hb-level {
+    padding: 2px 8px;
+    background: #d4cfc4;
+    border: 1px solid #b3ad9e;
+}
+
+.hb-note h3 {
+    margin: 0 0 18px;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.hb-go {
+    margin-top: auto;
+    padding: 12px;
+    background: #1c1612;
+    color: #d9a441;
+    border-radius: 3px;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.hb-go:hover {
+    background: #2b211a;
+}
+
+.hb-empty {
+    padding: 24px;
+    background: #0f1420;
+    border: 1px dashed #d9a441;
+    border-radius: 6px;
+    color: #d9a441;
+    text-align: center;
+}
+
+/* Lencana */
+.hb-badges {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.hb-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 12px 16px;
+    background: #11121a;
+    border: 2px dashed #2a2d3b;
+    border-radius: 10px;
+    color: #6b7280;
+    text-align: center;
+    transition: transform .2s;
+}
+
+.hb-badge-icon {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    background: #0d0e14;
+    border: 3px solid #2a2d3b;
+    border-radius: 50%;
+    font-size: 2rem;
+    filter: grayscale(1);
+    opacity: .6;
+}
+
+.hb-badge-name {
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.hb-badge-no {
+    font-size: .68rem;
+    letter-spacing: 2px;
+}
+
+.hb-badge.open {
+    background: #0f1420;
+    border: 2px solid #d9a441;
+    color: #f3f4f6;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+}
+
+.hb-badge.open:hover {
+    transform: translateY(-4px);
+}
+
+.hb-badge.open .hb-badge-icon {
+    background: #141a2a;
+    border-color: #d9a441;
+    box-shadow: 0 0 0 5px rgba(217, 164, 65, .18), 0 0 16px rgba(217, 164, 65, .4);
+    filter: none;
+    opacity: 1;
+}
+
+.hb-badge.open .hb-badge-no { color: #d9a441; }
+
+@media (max-width: 992px) {
+    .hb-stats,
+    .hb-missions { grid-template-columns: 1fr; }
+    .hb-badges   { grid-template-columns: repeat(2, 1fr); }
 }

@@ -61,6 +61,60 @@
             </aside>
 
         </section>
+
+        {{-- ========== STATISTIK ========== --}}
+        <section class="hb">
+            <div class="hb-stats">
+                <div class="hb-stat">
+                    <span class="hb-stat-label">MISI TERPECAHKAN</span>
+                    <span class="hb-stat-value">{{ $jumlah }}<small>/{{ $total }}</small></span>
+                    <span class="hb-bar"><i style="width: {{ $persen }}%"></i></span>
+                </div>
+                <div class="hb-stat">
+                    <span class="hb-stat-label">LENCANA</span>
+                    <span class="hb-stat-value">{{ $jumlah }}<small>/{{ $total }}</small></span>
+                </div>
+                <div class="hb-stat">
+                    <span class="hb-stat-label">PANGKAT</span>
+                    <span class="hb-stat-value hb-rank">{{ $pangkat }}</span>
+                </div>
+            </div>
+
+            {{-- ========== MISI UNTUKMU ========== --}}
+            <h2 class="hb-heading">// MISI UNTUKMU</h2>
+
+            @if ($misi->isEmpty())
+                <p class="hb-empty">🎉 Semua misi sudah terpecahkan. Kamu detektif hebat!</p>
+            @else
+                <div class="hb-missions">
+                    @foreach ($misi as $k)
+                        <article class="hb-note">
+                            <span class="hb-pin"></span>
+                            <div class="hb-note-meta">
+                                <span class="hb-no">KASUS #{{ $k['no'] }}</span>
+                                <span class="hb-level">{{ strtoupper($k['level']) }}</span>
+                            </div>
+                            <h3>{{ $k['judul'] }}</h3>
+                            <a href="{{ route('cases.show', $k['no']) }}" class="hb-go">LANJUTKAN →</a>
+                        </article>
+                    @endforeach
+                </div>
+            @endif
+
+            {{-- ========== LENCANA ========== --}}
+            <h2 class="hb-heading">// KOLEKSI LENCANA</h2>
+
+            <div class="hb-badges">
+                @foreach ($kasus as $k)
+                    @php $buka = in_array($k['no'], $selesai, true); @endphp
+                    <div class="hb-badge {{ $buka ? 'open' : '' }}" title="{{ $buka ? $k['lencana'] : 'Selesaikan kasus #'.$k['no'].' untuk membuka' }}">
+                        <span class="hb-badge-icon">{{ $buka ? $k['ikon'] : '🔒' }}</span>
+                        <span class="hb-badge-name">{{ $buka ? $k['lencana'] : 'Terkunci' }}</span>
+                        <span class="hb-badge-no">#{{ $k['no'] }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </section>
     </div>
 
     <style>

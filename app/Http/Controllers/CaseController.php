@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Support\Progres;
 use Illuminate\Http\Request;
+use App\Services\AchievementService;
+use Illuminate\Support\Facades\Auth;
 
 class CaseController extends Controller
 {
@@ -94,42 +96,78 @@ class CaseController extends Controller
         ]);
     }
 
+    
     public function guess(Request $request, $id)
     {
         $no = (int) $id;
         $level = $this->muatLevel($no);
+
         abort_unless($level !== null && ! empty($level['suspects']), 404);
 
         $pickedId = $request->input('pelaku');
-        $suspect = collect($level['suspects'])->firstWhere('id', $pickedId);
+
+        $suspect = collect($level['suspects'])
+            ->firstWhere('id', $pickedId);
 
         if (! $suspect) {
-            return back()->with('salah', 'Pilih salah satu tersangka terlebih dahulu!');
+            return back()->with(
+                'salah',
+                'Pilih salah satu tersangka terlebih dahulu!'
+            );
         }
 
         if (! empty($suspect['win'])) {
+
+            // Catat kasus selesai
             Progres::catat($this->nomorKasus($no));
 
-            return redirect()->route('cases.suspects', $no);
+            // Berikan achievement jika pemain login
+            if (Auth::check()) {
+                AchievementService::berikan(
+                    (int) Auth::id(),
+                    $this->nomorKasus($no)
+                );
+            }
+            return redirect()
+                ->route('cases.suspects', $no)
+                ->with('success', 'Selamat! Kasus berhasil dipecahkan!');
         }
 
-        $wrongMsg = $suspect['wrong'] ?? 'Bukti yang kamu temukan belum cocok dengan tersangka ini.';
+        $wrongMsg = $suspect['wrong']
+            ?? 'Bukti yang kamu temukan belum cocok dengan tersangka ini.';
 
-        return back()->with('salah', 'Belum tepat ('.$suspect['name'].'). '.$wrongMsg);
+        return back()->with(
+            'salah',
+            'Belum tepat ('.$suspect['name'].'). '.$wrongMsg
+        );
     }
 
+
+    
     public function solve($id)
     {
         $no = (int) $id;
+
         abort_unless($this->muatLevel($no) !== null, 404);
 
+        // Catat kasus selesai
         Progres::catat($this->nomorKasus($no));
+
+        // Berikan achievement jika pemain login
+        if (Auth::check()) {
+            AchievementService::berikan(
+                (int) Auth::id(),
+                $this->nomorKasus($no)
+            );
+        }
 
         return response()->json([
             'status' => 'ok',
             'daftar' => Progres::daftar(),
+            'message' => 'Kasus berhasil diselesaikan!',
         ]);
     }
+
 
     public function resetCase($id)
     {

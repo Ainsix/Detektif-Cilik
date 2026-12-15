@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MasukController extends Controller
 {
-    // Menampilkan formulir (terisi otomatis kalau kartu sudah ada)
+    // Menampilkan formulir
     public function form()
     {
         return view('auth.masuk', [
@@ -20,12 +21,11 @@ class MasukController extends Controller
     {
         $data = $request->validate([
             'nama' => 'required|string|max:60',
-            'foto' => 'nullable|image|max:2048',   // maks 2 MB
+            'foto' => 'nullable|image|max:2048',
         ]);
 
         $kartuLama = Auth::check() ? Auth::user()->card : null;
 
-        // Foto lama dipertahankan kalau tidak ada foto baru
         $foto = $kartuLama->foto ?? session('profil.foto');
 
         if ($request->hasFile('foto')) {
@@ -33,7 +33,6 @@ class MasukController extends Controller
             $namaFile = $file->hashName();
             $file->move(public_path('uploads'), $namaFile);
 
-            // Hapus foto lama supaya folder tidak menumpuk
             if ($foto && file_exists(public_path($foto))) {
                 @unlink(public_path($foto));
             }
@@ -42,19 +41,21 @@ class MasukController extends Controller
         }
 
         if (Auth::check()) {
-            // Pemain yang login Google: kartu disimpan di database
             $kartu = Auth::user()->card()->updateOrCreate([], [
                 'nama' => $data['nama'],
                 'foto' => $foto,
             ]);
+
             $kartu->toSession();
+
         } else {
-            // Tanpa login Google: hanya tersimpan di session
             session([
                 'profil' => [
                     'nama' => $data['nama'],
                     'foto' => $foto,
-                    'id' => 'KDC-'.date('Y').'-'.str_pad(random_int(1, 999), 3, '0', STR_PAD_LEFT),
+                    'id' => 'KDC-'.date('Y').'-'.str_pad(
+                        random_int(1, 999), 3, '0', STR_PAD_LEFT
+                    ),
                 ],
                 'detektif_nama' => $data['nama'],
             ]);
@@ -63,7 +64,7 @@ class MasukController extends Controller
         return redirect('/');
     }
 
-    // Menampilkan kartu detektif
+    // Menampilkan kartu detektif dan koleksi lencana
     public function kartu()
     {
         $kartu = Auth::check() ? Auth::user()->card : null;
@@ -71,24 +72,68 @@ class MasukController extends Controller
         if ($kartu) {
             $nama = $kartu->nama;
             $foto = $kartu->foto;
-            $id   = 'KDC-'.date('Y').'-'.str_pad($kartu->id, 3, '0', STR_PAD_LEFT);
+
+            $id = 'KDC-'.date('Y').'-'.str_pad(
+                $kartu->id, 3, '0', STR_PAD_LEFT
+            );
+
         } elseif (session()->has('profil')) {
+
             $nama = session('profil.nama');
             $foto = session('profil.foto');
-            $id   = session('profil.id', '-');
+            $id = session('profil.id', '-');
+
         } else {
             return redirect()->route('masuk.form');
         }
 
         $fotoUrl = $foto ? asset($foto) : null;
 
-        return view('kartu.show', compact('nama', 'fotoUrl', 'id'));
+        // Cari data pemain yang sedang login
+        $playerId = null;
+
+        if (Auth::check()) {
+            $playerId = DB::table('players')
+                ->where('user_id', Auth::id())
+                ->value('player_id');
+        }
+
+        // Ambil semua achievement dan status perolehannya
+        $daftarLencana = DB::table('achievements')
+            ->leftJoin('player_achievements', function ($join) use ($playerId) {
+                $join->on(
+                    'achievements.achievement_id',
+                    '=',
+                    'player_achievements.achievement_id'
+                )->where(
+                    'player_achievements.player_id',
+                    '=',
+                    $playerId ?? 0
+                );
+            })
+            ->select(
+                'achievements.achievement_id',
+                'achievements.name',
+                'achievements.description',
+                'achievements.xp_bonus',
+                'player_achievements.tanggal_diperoleh as earned_at'
+            )
+            ->orderBy('achievements.achievement_id')
+            ->get();
+
+        return view('kartu.show', compact(
+            'nama',
+            'fotoUrl',
+            'id',
+            'daftarLencana'
+        ));
     }
 
-    // Log out: kartu tetap aman di database
+    // Logout
     public function keluar(Request $request)
     {
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

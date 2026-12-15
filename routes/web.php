@@ -6,11 +6,10 @@ use App\Http\Controllers\MasukController;
 use App\Http\Middleware\EnsureDetektif;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\HomeController;
 
 // Halaman Utama & Informasi
-Route::get('/', function () {
-    return view('home');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/panduan', function () {
     return view('panduan');
@@ -53,3 +52,6 @@ Route::middleware(EnsureDetektif::class)->group(function () {
     Route::post('/misi/{id}/selesai', [CaseController::class, 'solve'])->name('cases.solve');
     Route::post('/misi/{id}/reset', [CaseController::class, 'resetCase'])->name('cases.reset');
 });
+
+Route::post('/misi/{id}/selesai', [CaseController::class, 'solve'])
+    ->name('cases.solve');
