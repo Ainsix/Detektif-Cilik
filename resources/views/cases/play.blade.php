@@ -39,6 +39,9 @@
     }
 
     .dc-hint-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         padding: 9px 16px;
         background: #facc15;
         color: #1c1917;
@@ -49,6 +52,13 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     }
     .dc-hint-btn:hover { background: #fde047; }
+    .dc-hint-icon {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        flex-shrink: 0;
+    }
 
     .dc-intro {
         margin: 0 0 20px;
@@ -208,10 +218,20 @@
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
     .dc-notes h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         margin: 0 0 6px;
         font-family: 'Special Elite', monospace;
         font-size: 1.2rem;
         color: #7c2d12;
+    }
+    .dc-notes-icon {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        flex-shrink: 0;
     }
     .dc-notes-sub {
         margin: 0 0 14px;
@@ -278,8 +298,16 @@
         min-height: 46px;
         display: flex;
         align-items: center;
+        gap: 10px;
     }
     .dc-say:empty { display: none; }
+    .dc-say-icon {
+        width: 24px;
+        height: 24px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        flex-shrink: 0;
+    }
 
     /* Tas Bukti (Bawah Penuh) */
     .dc-tray {
@@ -381,7 +409,10 @@
             <a class="dc-back" href="{{ route('cases.index') }}">← Kembali ke Berkas Misi</a>
             <h1 class="dc-title">{{ $level['title'] }}</h1>
         </div>
-        <button id="dcHint" type="button" class="dc-hint-btn">💡 Petunjuk</button>
+        <button id="dcHint" type="button" class="dc-hint-btn">
+            <img src="{{ asset('images/lampu.jpg') }}" alt="Petunjuk" class="dc-hint-icon js-remove-white" draggable="false">
+            <span>Petunjuk</span>
+        </button>
     </div>
 
     <p class="dc-intro">{{ $level['intro'] }}</p>
@@ -409,7 +440,9 @@
 
             @foreach ($level['zones'] ?? [] as $zone)
                 <div class="dc-zone" data-zone="{{ $zone['id'] }}">
-                    <span>{{ $zone['icon'] ?? '📍' }}</span>
+                    @if (!empty($zone['icon']))
+                        <span>{{ $zone['icon'] }}</span>
+                    @endif
                     <span>{{ $zone['label'] }}</span>
                 </div>
             @endforeach
@@ -417,7 +450,16 @@
 
         <aside class="dc-notes">
             <div>
-                <h2>📓 Buku Catatan Bukti</h2>
+                <h2>
+                    <img
+                        src="{{ asset('images/' . rawurlencode('buku bukti.jpg')) }}"
+                        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='{{ asset('images/bukubukti.jpg') }}';}"
+                        alt="Buku Catatan Bukti"
+                        class="dc-notes-icon js-remove-white"
+                        draggable="false"
+                    >
+                    <span>Buku Catatan Bukti</span>
+                </h2>
                 <p class="dc-notes-sub">Seret benda dari tas ke titik di gambar untuk memeriksa petunjuk.</p>
                 <ul id="dcNotes" class="dc-notes-list">
                     <li class="empty">Belum ada petunjuk ditemukan.</li>
@@ -450,9 +492,9 @@
                             onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
                             draggable="false"
                         >
-                        <span style="display:none; font-size:1.8rem;">{{ $item['icon'] ?? '🔎' }}</span>
+                        <span style="display:none; font-size:1.8rem;">{{ $item['icon'] ?? '' }}</span>
                     @else
-                        <span style="font-size:1.8rem;">{{ $item['icon'] ?? '🔎' }}</span>
+                        <span style="font-size:1.8rem;">{{ $item['icon'] ?? '' }}</span>
                     @endif
                     <span>{{ $item['label'] }}</span>
                 </div>
@@ -464,6 +506,7 @@
 <script>
     window.LEVEL = @json($level);
     const STORAGE_KEY = 'clues_case_' + @json($caseId);
+    const LAMPU_ICON_URL = @json(asset('images/lampu.jpg'));
 
     function stripWhiteBackground(imgEl) {
         if (imgEl.dataset.cleaned) return;
@@ -547,8 +590,20 @@
         const foundClues = new Set();
         let hintIndex = 0;
 
-        function say(text) {
-            sayEl.textContent = text;
+        function say(text, withLamp = false) {
+            sayEl.innerHTML = '';
+            if (!text) return;
+            if (withLamp) {
+                const img = document.createElement('img');
+                img.src = LAMPU_ICON_URL;
+                img.alt = 'Petunjuk';
+                img.className = 'dc-say-icon';
+                stripWhiteBackground(img);
+                sayEl.appendChild(img);
+            }
+            const span = document.createElement('span');
+            span.textContent = text;
+            sayEl.appendChild(span);
         }
 
         function addClue(clue, save = true) {
@@ -647,7 +702,7 @@
             hintBtn.addEventListener('click', () => {
                 const hints = level.hints || [];
                 if (!hints.length) return;
-                say('💡 Petunjuk: ' + hints[hintIndex % hints.length]);
+                say('Petunjuk: ' + hints[hintIndex % hints.length], true);
                 hintIndex++;
             });
         }
