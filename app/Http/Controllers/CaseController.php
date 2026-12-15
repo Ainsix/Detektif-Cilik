@@ -7,10 +7,6 @@ use Illuminate\Http\Request;
 
 class CaseController extends Controller
 {
-    /* ------------------------------------------------------------------
-     |  Login / logout detektif (sistem session lama, tetap dipertahankan)
-     * ------------------------------------------------------------------ */
-
     public function showLogin()
     {
         return view('login');
@@ -38,11 +34,6 @@ class CaseController extends Controller
         return redirect()->route('login');
     }
 
-    /* ------------------------------------------------------------------
-     |  Halaman daftar misi (papan kayu)
-     |  Data kartu diambil dari 'meta' di tiap file resources/levels/N.php
-     * ------------------------------------------------------------------ */
-
     public function index()
     {
         $solvedNos = Progres::daftar();
@@ -56,9 +47,8 @@ class CaseController extends Controller
                 'number' => $meta['number'] ?? $no,
                 'level' => $meta['level'] ?? 'mudah',
                 'is_solved' => in_array($this->nomorKasus($no), $solvedNos),
-                // terkunci kalau level 'after' belum terpecahkan
                 'is_locked' => $after !== null && ! in_array($this->nomorKasus($after), $solvedNos),
-                'icon' => $meta['icon'] ?? '🔎',
+                'icon' => 'images/kacapemebsar.jpg',
                 'subject' => $meta['subject'] ?? '',
                 'title' => $meta['title'] ?? $level['title'] ?? 'Misi '.$no,
                 'description' => $meta['description'] ?? '',
@@ -68,10 +58,6 @@ class CaseController extends Controller
         return view('cases.index', compact('cases'));
     }
 
-    /* ------------------------------------------------------------------
-     |  Halaman main satu level
-     * ------------------------------------------------------------------ */
-
     public function show($id)
     {
         $no = (int) $id;
@@ -80,11 +66,13 @@ class CaseController extends Controller
 
         $solved = Progres::daftar();
 
-        // Level terkunci -> kembali ke daftar misi
         $after = $level['meta']['after'] ?? null;
         if ($after !== null && ! in_array($this->nomorKasus($after), $solved)) {
             return redirect()->route('cases.index');
         }
+
+        // Bersihkan seluruh emoji dari label titik investigasi di semua misi (Misi 1 - 4)
+        $level = $this->bersihkanEmojiLevel($level);
 
         return view('cases.play', [
             'id' => $no,
@@ -92,11 +80,6 @@ class CaseController extends Controller
             'isSolved' => in_array($this->nomorKasus($no), $solved),
         ]);
     }
-
-    /* ------------------------------------------------------------------
-     |  Halaman tersangka + tebak pelaku (hanya untuk level yang punya
-     |  daftar 'suspects'; level klik-seret tanpa tersangka tidak memakainya)
-     * ------------------------------------------------------------------ */
 
     public function suspects($id)
     {
@@ -132,13 +115,8 @@ class CaseController extends Controller
 
         $wrongMsg = $suspect['wrong'] ?? 'Bukti yang kamu temukan belum cocok dengan tersangka ini.';
 
-        return back()->with('salah', '❌ Belum tepat ('.$suspect['name'].'). '.$wrongMsg);
+        return back()->with('salah', 'Belum tepat ('.$suspect['name'].'). '.$wrongMsg);
     }
-
-    /* ------------------------------------------------------------------
-     |  Dipanggil JS lewat POST /misi/{id}/selesai saat level dimenangkan.
-     |  Inilah yang mengubah status kartu menjadi "terpecahkan".
-     * ------------------------------------------------------------------ */
 
     public function solve($id)
     {
@@ -160,20 +138,50 @@ class CaseController extends Controller
 
         Progres::hapus($this->nomorKasus($no));
 
-        return redirect()->route('cases.show', $no);
+        return redirect()->route('cases.suspects', $no);
     }
 
-    /* ------------------------------------------------------------------
-     |  Helper
-     * ------------------------------------------------------------------ */
+    private function bersihkanEmojiTeks(string $text): string
+    {
+        $clean = preg_replace('/[\x{1F000}-\x{1FFFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}\x{200D}\x{20E3}]+/u', '', $text);
 
-    // 1 -> '01' (format yang dipakai Progres di database/session)
+        return trim((string) preg_replace('/\s+/', ' ', (string) $clean));
+    }
+
+    private function bersihkanEmojiLevel(array $level): array
+    {
+        foreach (['spots', 'hotspots', 'items', 'targets', 'clues', 'points', 'objects'] as $key) {
+            if (! empty($level[$key]) && is_array($level[$key])) {
+                foreach ($level[$key] as $idx => $item) {
+                    if (is_array($item)) {
+                        if (isset($item['label'])) {
+                            $level[$key][$idx]['label'] = $this->bersihkanEmojiTeks((string) $item['label']);
+                        }
+                        if (isset($item['name'])) {
+                            $level[$key][$idx]['name'] = $this->bersihkanEmojiTeks((string) $item['name']);
+                        }
+                        if (isset($item['title'])) {
+                            $level[$key][$idx]['title'] = $this->bersihkanEmojiTeks((string) $item['title']);
+                        }
+                        if (isset($item['icon'])) {
+                            $level[$key][$idx]['icon'] = '';
+                        }
+                        if (isset($item['emoji'])) {
+                            $level[$key][$idx]['emoji'] = '';
+                        }
+                    }
+                }
+            }
+        }
+
+        return $level;
+    }
+
     private function nomorKasus(int|string $no): string
     {
         return str_pad((string) (int) $no, 2, '0', STR_PAD_LEFT);
     }
 
-    // Baca satu file level: resources/levels/{no}.php (file mengembalikan array)
     private function muatLevel(int $no): ?array
     {
         if ($no < 1) {
@@ -185,7 +193,6 @@ class CaseController extends Controller
         return is_file($file) ? require $file : null;
     }
 
-    // Baca semua level: resources/levels/1.php, 2.php, ... (folder _scenes diabaikan)
     private function semuaLevel(): array
     {
         $levels = [];

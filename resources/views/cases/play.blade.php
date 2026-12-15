@@ -121,7 +121,7 @@
     .dc-banner-y { background: #ffc107; color: #1a1305; }
     .dc-banner-b { margin-left: 14px; background: #1ea7ff; color: #fff; }
 
-    /* Titik Zona Interaksi Transparan */
+    /* Titik Zona Interaksi (Tersembunyi di semua misi sampai item mulai dipencet/diseret) */
     .dc-zone {
         position: absolute;
         z-index: 4;
@@ -129,9 +129,9 @@
         align-items: center;
         gap: 5px;
         padding: 4px 10px;
-        background: transparent;
+        background: rgba(15, 23, 42, 0.78);
         color: #ffffff;
-        border: 1.5px dashed rgba(255, 255, 255, 0.45);
+        border: 1.5px dashed rgba(255, 255, 255, 0.75);
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 700;
@@ -139,26 +139,44 @@
         text-shadow:
             0 1px 3px rgba(0, 0, 0, 0.95),
             0 0 6px rgba(0, 0, 0, 0.9);
-        transform: translate(-50%, -50%);
-        transition: transform 0.15s, background 0.15s, border-color 0.15s;
+        transform: translate(-50%, -50%) scale(0.92);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
-    .dc-zone:hover,
-    .dc-zone.over {
-        background: rgba(217, 164, 65, 0.88);
+
+    /* Muncul saat item dari Tas Bukti dipencet atau diseret */
+    .dc-stage.dragging-active .dc-zone {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .dc-stage.dragging-active .dc-zone.over {
+        background: rgba(217, 164, 65, 0.95);
         color: #141008;
         border: 1.5px solid #ffd54f;
         text-shadow: none;
-        box-shadow: 0 0 16px rgba(217, 164, 65, 0.85);
-        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 0 0 16px rgba(217, 164, 65, 0.9);
+        transform: translate(-50%, -50%) scale(1.12);
     }
-    .dc-zone.shake { animation: dc-shake 0.35s ease; }
+
+    .dc-zone.shake {
+        opacity: 1;
+        animation: dc-shake 0.35s ease;
+    }
     @keyframes dc-shake {
         0%, 100% { transform: translate(-50%, -50%); }
         25% { transform: translate(calc(-50% - 6px), -50%); }
         75% { transform: translate(calc(-50% + 6px), -50%); }
     }
 
-    /* Zona Misi 02 (Kelas) */
+    /* Zona Misi 01 (Kantin) */
+    .dc-zone[data-zone="meja_kue"]        { left: 48.5%; top: 53.5%; }
+    .dc-zone[data-zone="jejak_lantai"]    { left: 32.5%; top: 68.0%; }
+    .dc-zone[data-zone="keranjang_tidur"] { left: 11.5%; top: 93.5%; }
+
+    /* Zona Misi 02 (Kelas - koordinat awal) */
     .dc-zone[data-zone="cctv"]      { left: 81%; top: 44%; }
     .dc-zone[data-zone="rak"]       { left: 26%; top: 68%; }
     .dc-zone[data-zone="meja_guru"] { left: 54%; top: 73%; }
@@ -166,10 +184,14 @@
     .dc-zone[data-zone="kolong"]    { left: 53%; top: 92%; }
     .dc-zone[data-zone="meja_budi"] { left: 87%; top: 92%; }
 
-    /* Zona Misi 01 (Kantin) */
-    .dc-zone[data-zone="meja_kue"]        { left: 48.5%; top: 53.5%; }
-    .dc-zone[data-zone="jejak_lantai"]    { left: 32.5%; top: 68.0%; }
-    .dc-zone[data-zone="keranjang_tidur"] { left: 11.5%; top: 93.5%; }
+    /* Koordinat Zona Misi 03 (Lorong) */
+    .dc-zone[data-zone="catatan_lorong"]  { left: 45.8%; top: 87.0%; }
+    .dc-zone[data-zone="hp_lorong"]       { left: 73.3%; top: 67.5%; }
+    .dc-zone[data-zone="tas_lorong"]      { left: 86.8%; top: 92.5%; }
+
+    /* Koordinat Zona Misi 04 (Ruang Tamu - pas di atas permukaan lemari & kue) */
+    .dc-zone[data-zone="kue_tamu"]        { left: 42.2%; top: 67.5%; }
+    .dc-zone[data-zone="jam_tamu"]        { left: 81.3%; top: 34.0%; }
 
     /* Buku Catatan Kertas (Kanan) */
     .dc-notes {
@@ -214,7 +236,10 @@
 
     /* Tombol Menuju Halaman Tersangka */
     .dc-suspect-link {
-        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         width: 100%;
         margin-top: 18px;
         padding: 12px 14px;
@@ -232,6 +257,13 @@
         background: #7c2d12;
         color: #ffffff;
         transform: translateY(-2px);
+    }
+    .dc-suspect-icon {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        flex-shrink: 0;
     }
 
     /* Kotak Dialog/Komentar Detektif */
@@ -258,11 +290,21 @@
         border-radius: 10px;
     }
     .dc-tray-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         margin: 0 0 12px;
         color: #d9a441;
         font-size: 0.82rem;
         font-weight: 700;
         letter-spacing: 0.5px;
+    }
+    .dc-tray-icon {
+        width: 26px;
+        height: 26px;
+        object-fit: contain;
+        image-rendering: pixelated;
+        flex-shrink: 0;
     }
     .dc-bag {
         display: flex;
@@ -327,15 +369,6 @@
     @media (max-width: 960px) {
         .dc-grid { grid-template-columns: 1fr; }
     }
-
-    /* Koordinat Zona Misi 03 (Lorong) */
-    .dc-zone[data-zone="tas_lorong"]      { left: 33.5%; top: 92.5%; }
-    .dc-zone[data-zone="catatan_lorong"]  { left: 59.5%; top: 86.5%; }
-    .dc-zone[data-zone="hp_lorong"]       { left: 76.5%; top: 93.0%; }
-
-    /* Koordinat Zona Misi 04 (Ruang Tamu) */
-    .dc-zone[data-zone="kue_tamu"]        { left: 51.0%; top: 65.5%; }
-    .dc-zone[data-zone="jam_tamu"]        { left: 38.5%; top: 65.5%; }
 </style>
 
 @php
@@ -355,7 +388,7 @@
 
     {{-- Grid Atas: Gambar TKP (Kiri) + Buku Catatan (Kanan) --}}
     <div class="dc-grid">
-        <div id="dcStage" class="dc-stage">
+        <div id="dcStage" class="dc-stage" data-case="{{ $caseId }}">
             <img src="{{ asset($level['bg_image'] ?? 'images/kelas.jpg') }}" alt="{{ $level['title'] }}" class="tkp-bg" draggable="false">
 
             <div class="dc-banner" aria-hidden="true">
@@ -392,7 +425,8 @@
             </div>
 
             <a href="{{ route('cases.suspects', $caseId) }}" class="dc-suspect-link">
-                🕵️ PERIKSA &amp; PILIH TERSANGKA →
+                <img src="{{ asset('images/periksa.jpg') }}" alt="Periksa" class="dc-suspect-icon js-remove-white" draggable="false">
+                <span>PERIKSA &amp; PILIH TERSANGKA →</span>
             </a>
         </aside>
     </div>
@@ -401,7 +435,10 @@
 
     {{-- Tas Bukti (Bawah Penuh) --}}
     <section class="dc-tray">
-        <h2 class="dc-tray-title">🎒 TAS BUKTI — seret alat detektif ke titik di dalam gambar</h2>
+        <h2 class="dc-tray-title">
+            <img src="{{ asset('images/tasbukti.jpg') }}" alt="Tas Bukti" class="dc-tray-icon js-remove-white" draggable="false">
+            <span>TAS BUKTI — seret alat detektif ke titik di dalam gambar</span>
+        </h2>
         <div id="dcBag" class="dc-bag">
             @foreach ($level['items'] ?? [] as $item)
                 <div class="dc-bag-item {{ !empty($item['hidden']) ? 'hide' : '' }}" data-item="{{ $item['id'] }}">
@@ -447,21 +484,36 @@
             const visited = new Uint8Array(w * h);
             const stack = [];
 
-            const isWhite = (idx) => {
+            const borderMargin = Math.max(4, Math.round(Math.min(w, h) * 0.055));
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    if (x < borderMargin || x >= w - borderMargin || y < borderMargin || y >= h - borderMargin) {
+                        const idx = y * w + x;
+                        data[idx * 4 + 3] = 0;
+                        visited[idx] = 1;
+                    }
+                }
+            }
+
+            const isBg = (idx) => {
                 const p = idx * 4;
-                return data[p] > 235 && data[p + 1] > 235 && data[p + 2] > 235;
+                const r = data[p], g = data[p + 1], b = data[p + 2];
+                const min = Math.min(r, g, b);
+                const max = Math.max(r, g, b);
+                return min > 215 && (max - min) < 32;
             };
 
-            for (let x = 0; x < w; x++) {
-                if (isWhite(x)) { stack.push(x); visited[x] = 1; }
-                const bottom = (h - 1) * w + x;
-                if (isWhite(bottom)) { stack.push(bottom); visited[bottom] = 1; }
+            for (let x = borderMargin; x < w - borderMargin; x++) {
+                const topIdx = borderMargin * w + x;
+                const botIdx = (h - 1 - borderMargin) * w + x;
+                if (isBg(topIdx) && !visited[topIdx]) { stack.push(topIdx); visited[topIdx] = 1; }
+                if (isBg(botIdx) && !visited[botIdx]) { stack.push(botIdx); visited[botIdx] = 1; }
             }
-            for (let y = 0; y < h; y++) {
-                const left = y * w;
-                if (isWhite(left)) { stack.push(left); visited[left] = 1; }
-                const right = y * w + (w - 1);
-                if (isWhite(right)) { stack.push(right); visited[right] = 1; }
+            for (let y = borderMargin; y < h - borderMargin; y++) {
+                const leftIdx = y * w + borderMargin;
+                const rightIdx = y * w + (w - 1 - borderMargin);
+                if (isBg(leftIdx) && !visited[leftIdx]) { stack.push(leftIdx); visited[leftIdx] = 1; }
+                if (isBg(rightIdx) && !visited[rightIdx]) { stack.push(rightIdx); visited[rightIdx] = 1; }
             }
 
             while (stack.length > 0) {
@@ -470,10 +522,10 @@
                 const cx = curr % w;
                 const cy = (curr - cx) / w;
 
-                if (cx > 0 && !visited[curr - 1] && isWhite(curr - 1)) { visited[curr - 1] = 1; stack.push(curr - 1); }
-                if (cx < w - 1 && !visited[curr + 1] && isWhite(curr + 1)) { visited[curr + 1] = 1; stack.push(curr + 1); }
-                if (cy > 0 && !visited[curr - w] && isWhite(curr - w)) { visited[curr - w] = 1; stack.push(curr - w); }
-                if (cy < h - 1 && !visited[curr + w] && isWhite(curr + w)) { visited[curr + w] = 1; stack.push(curr + w); }
+                if (cx > 0 && !visited[curr - 1] && isBg(curr - 1)) { visited[curr - 1] = 1; stack.push(curr - 1); }
+                if (cx < w - 1 && !visited[curr + 1] && isBg(curr + 1)) { visited[curr + 1] = 1; stack.push(curr + 1); }
+                if (cy > 0 && !visited[curr - w] && isBg(curr - w)) { visited[curr - w] = 1; stack.push(curr - w); }
+                if (cy < h - 1 && !visited[curr + w] && isBg(curr + w)) { visited[curr + w] = 1; stack.push(curr + w); }
             }
 
             ctx.putImageData(imgData, 0, 0);
@@ -488,6 +540,7 @@
         document.querySelectorAll('.js-remove-white').forEach(stripWhiteBackground);
 
         const level = window.LEVEL;
+        const stageEl = document.getElementById('dcStage');
         const notesEl = document.getElementById('dcNotes');
         const sayEl = document.getElementById('dcSay');
         const hintBtn = document.getElementById('dcHint');
@@ -558,6 +611,8 @@
                 document.body.appendChild(ghost);
                 item.classList.add('is-drag');
 
+                if (stageEl) stageEl.classList.add('dragging-active');
+
                 const moveGhost = (ev) => {
                     ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + 'px';
                     ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + 'px';
@@ -579,6 +634,8 @@
                     const target = document.elementFromPoint(ev.clientX, ev.clientY);
                     const zone = target ? target.closest('.dc-zone') : null;
                     if (zone) handleDrop(itemId, zone);
+
+                    if (stageEl) stageEl.classList.remove('dragging-active');
                 };
 
                 window.addEventListener('pointermove', moveGhost);

@@ -22,15 +22,15 @@ return [
     'suspect_intro' => 'Cocokkan ciri-ciri tas, buku catatan, kacamata, dan ponsel di Buku Catatan Bukti dengan profil masing-masing siswa.',
 
     'props' => [
-        ['image' => 'images/tas.jpg',     'alt' => 'Tas Ransel Biru',   'left' => 27.0, 'top' => 74.0, 'width' => 13.5],
-        ['image' => 'images/catatan.jpg', 'alt' => 'Buku & Kacamata',   'left' => 54.0, 'top' => 70.0, 'width' => 11.5],
-        ['image' => 'images/hp.jpg',      'alt' => 'Ponsel Tertinggal', 'left' => 73.0, 'top' => 78.0, 'width' => 6.2],
+        ['image' => 'images/tas.jpg',     'alt' => 'Tas Ransel Biru',   'left' => 80.0, 'top' => 74.0, 'width' => 13.5],
+        ['image' => 'images/catatan.jpg', 'alt' => 'Buku & Kacamata',   'left' => 40.0, 'top' => 75.5, 'width' => 11.5],
+        ['image' => 'images/hp.jpg',      'alt' => 'Ponsel Tertinggal', 'left' => 71, 'top' => 57.5, 'width' => 4.5],
     ],
 
     'zones' => [
-        ['id' => 'tas_lorong',     'icon' => '🎒', 'label' => 'Tas Ransel'],
-        ['id' => 'catatan_lorong', 'icon' => '👓', 'label' => 'Buku & Kacamata'],
-        ['id' => 'hp_lorong',      'icon' => '📱', 'label' => 'Ponsel Pintar'],
+        ['id' => 'tas_lorong',     'icon' => ' ', 'label' => 'Tas Ransel'],
+        ['id' => 'catatan_lorong', 'icon' => ' ', 'label' => 'Buku & Kacamata'],
+        ['id' => 'hp_lorong',      'icon' => ' ', 'label' => 'Ponsel Pintar'],
     ],
 
     'items' => [

@@ -51,4 +51,5 @@ Route::middleware(EnsureDetektif::class)->group(function () {
     Route::get('/misi/{id}', [CaseController::class, 'show'])->name('cases.show');
     Route::get('/misi/{id}/tersangka', [CaseController::class, 'suspects'])->name('cases.suspects');
     Route::post('/misi/{id}/selesai', [CaseController::class, 'solve'])->name('cases.solve');
+    Route::post('/misi/{id}/reset', [CaseController::class, 'resetCase'])->name('cases.reset');
 });

@@ -31,12 +31,12 @@ return [
     ],
 
     'zones' => [
-        ['id' => 'cctv',      'icon' => '📋', 'label' => 'Papan Mading'],
-        ['id' => 'rak',       'icon' => '🗄️', 'label' => 'Lemari Kelas'],
-        ['id' => 'meja_guru', 'icon' => '🧪', 'label' => 'Meja Guru'],
-        ['id' => 'meja_awi',  'icon' => '🎒', 'label' => 'Meja Awi'],
-        ['id' => 'kolong',    'icon' => '🎨', 'label' => 'Meja Zikri'],
-        ['id' => 'meja_budi', 'icon' => '📚', 'label' => 'Meja Rama'],
+        ['id' => 'cctv',      'icon' => ' ', 'label' => 'Papan Mading'],
+        ['id' => 'rak',       'icon' => ' ', 'label' => 'Lemari Kelas'],
+        ['id' => 'meja_guru', 'icon' => ' ', 'label' => 'Meja Guru'],
+        ['id' => 'meja_awi',  'icon' => ' ', 'label' => 'Meja Awi'],
+        ['id' => 'kolong',    'icon' => ' ', 'label' => 'Meja Zikri'],
+        ['id' => 'meja_budi', 'icon' => ' ', 'label' => 'Meja Rama'],
     ],
 
     'items' => [

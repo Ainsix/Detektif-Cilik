@@ -23,15 +23,15 @@ return [
     'suspect_intro' => 'Cocokkan petunjuk di Buku Catatan Bukti sebelah kanan dengan profil masing-masing tersangka.',
 
     'props' => [
-        ['image' => 'images/kue.jpg',         'alt' => 'Kue Cokelat',      'left' => 45.0, 'top' => 56.5, 'width' => 7.5],
+        ['image' => 'images/kue.jpg',         'alt' => 'Kue Cokelat',      'left' => 45.0, 'top' => 55.5, 'width' => 5.5],
         ['image' => 'images/jejakkucing.jpg', 'alt' => 'Jejak Kaki Kecil', 'left' => 23.5, 'top' => 66.0, 'width' => 16.5],
         ['image' => 'images/keranjang.jpg',   'alt' => 'Keranjang Kucing', 'left' => 4.5,  'top' => 76.0, 'width' => 13.0],
     ],
 
     'zones' => [
-        ['id' => 'meja_kue',        'icon' => '🍪', 'label' => 'Meja Kue'],
-        ['id' => 'jejak_lantai',    'icon' => '🐾', 'label' => 'Jejak Lantai'],
-        ['id' => 'keranjang_tidur', 'icon' => '🧺', 'label' => 'Keranjang Tidur'],
+        ['id' => 'meja_kue',        'icon' => ' ', 'label' => 'Meja Kue'],
+        ['id' => 'jejak_lantai',    'icon' => ' ', 'label' => 'Jejak Lantai'],
+        ['id' => 'keranjang_tidur', 'icon' => ' ', 'label' => 'Keranjang Tidur'],
     ],
 
     'items' => [
