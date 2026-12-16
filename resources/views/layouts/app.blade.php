@@ -18,8 +18,10 @@
 
 <body>
 
-    {{-- Navbar --}}
-    @include('layouts.navbar')
+    {{-- Navbar (disembunyikan kalau halaman memakai @section('hideNavbar')) --}}
+    @unless (View::hasSection('hideNavbar'))
+        @include('layouts.navbar')
+    @endunless
 
     {{-- Konten Halaman --}}
     <main>

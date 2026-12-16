@@ -307,3 +307,42 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) {}
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('foto');
+    var preview = document.getElementById('kpPreview');
+    var icon = document.getElementById('kpIcon');
+    var hint = document.getElementById('kpHint');
+    if (!input || !preview) return;
+
+    var MAKS = 2 * 1024 * 1024; // 2 MB, sama dengan validasi di controller
+    var urlLama = null;
+
+    input.addEventListener('change', function () {
+        var file = input.files && input.files[0];
+        if (!file) return;
+
+        // Hanya gambar
+        if (!file.type || file.type.indexOf('image/') !== 0) {
+            alert('File harus berupa gambar.');
+            input.value = '';
+            return;
+        }
+
+        // Maksimal 2 MB
+        if (file.size > MAKS) {
+            alert('Ukuran foto maksimal 2 MB.');
+            input.value = '';
+            return;
+        }
+
+        // Bebaskan pratinjau sebelumnya supaya memori tidak menumpuk
+        if (urlLama) URL.revokeObjectURL(urlLama);
+        urlLama = URL.createObjectURL(file);
+
+        preview.src = urlLama;
+        preview.hidden = false;
+        if (icon) icon.hidden = true;
+        if (hint) hint.textContent = 'Ganti foto';
+    });
+});

@@ -2933,3 +2933,88 @@ details[open] > summary > .pb-arrow {
     .hb-missions { grid-template-columns: 1fr; }
     .hb-badges   { grid-template-columns: repeat(2, 1fr); }
 }
+
+.sa-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- Iklan ---------- */
+
+.ik {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+    padding: 0 0 10px;
+    font-family: 'Courier Prime', monospace;
+}
+
+.ik-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 728px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.ik-label {
+    position: absolute;
+    top: -10px;
+    left: 12px;
+    z-index: 1;
+    padding: 2px 10px;
+    background: #1c1c1c;
+    color: #d9a441;
+    border: 1px solid #d9a441;
+    border-radius: 3px;
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ik-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+    background: #fff;
+    border: 2px solid #d9a441;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+    image-rendering: pixelated;
+    transition: transform .2s;
+}
+
+.ik-link:hover .ik-img,
+.ik-link:hover .ik-card {
+    transform: translateY(-3px);
+}
+
+.ik-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 24px 18px;
+    background: #0f1420;
+    color: #e5e7eb;
+    border: 2px solid #d9a441;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+    font-size: .85rem;
+    line-height: 1.5;
+    transition: transform .2s;
+}
+
+.ik-card strong {
+    color: #d9a441;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 640px) {
+    .ik-img {
+        max-height: 100px;
+    }
+}

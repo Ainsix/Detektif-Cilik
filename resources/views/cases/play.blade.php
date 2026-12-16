@@ -1,5 +1,7 @@
 @extends('layouts.app')
 
+@section('hideNavbar', true)
+
 @section('title', $level['title'] . ' - Klub Detektif Cilik')
 
 @section('content')
@@ -501,6 +503,7 @@
             @endforeach
         </div>
     </section>
+    @include('partials.iklan')
 </div>
 
 <script>

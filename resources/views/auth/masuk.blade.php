@@ -42,8 +42,7 @@
                         {{-- Kotak foto: klik untuk memilih gambar --}}
                         <input id="foto" name="foto" type="file" accept="image/*" class="sa-file">
                         <label class="sa-photo sa-photo-pick" for="foto">
-                            <img id="kpPreview" alt="Foto detektif"
-                                 @if ($fotoLama) src="{{ asset($fotoLama) }}" @else hidden @endif>
+                            <img id="kpPreview" alt="Foto detektif" @if ($fotoLama) src="{{ asset($fotoLama) }}" @else hidden @endif>
                             <span class="sa-photo-icon" id="kpIcon" @if ($fotoLama) hidden @endif>🕵️</span>
                             <span class="sa-photo-hint" id="kpHint">{{ $fotoLama ? 'Ganti foto' : 'Pilih foto' }}</span>
                         </label>
@@ -57,5 +56,5 @@
     </div>
 </div>
 
-<script src="{{ asset('js/kartu-form.js') }}"></script>
+<script src="{{ asset('js/script.js') }}"></script>
 @endsection
