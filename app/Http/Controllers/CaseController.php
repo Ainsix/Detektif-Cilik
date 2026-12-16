@@ -7,13 +7,32 @@ use Illuminate\Http\Request;
 use App\Services\AchievementService;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Mengelola alur permainan detektif: login, daftar kasus,
+ * bermain, menebak pelaku, serta pencatatan progres.
+ *
+ * @package App\Http\Controllers
+ */
 class CaseController extends Controller
 {
+    /**
+     * Menampilkan halaman login detektif.
+     *
+     * @return \Illuminate\Contracts\View\View
+     */
     public function showLogin()
     {
         return view('login');
     }
 
+    /**
+     * Memvalidasi input login lalu menyimpan nama & lencana detektif ke session.
+     *
+     * @param  \Illuminate\Http\Request  $request  Berisi `nama_detektif` dan `lencana`.
+     * @return \Illuminate\Http\RedirectResponse   Redirect ke daftar kasus.
+     *
+     * @throws \Illuminate\Validation\ValidationException Jika validasi gagal.
+     */
     public function processLogin(Request $request)
     {
         $request->validate([
@@ -29,6 +48,11 @@ class CaseController extends Controller
         return redirect()->route('cases.index');
     }
 
+    /**
+     * Menghapus data detektif dari session (logout).
+     *
+     * @return \Illuminate\Http\RedirectResponse Redirect ke halaman login.
+     */
     public function logout()
     {
         session()->forget(['detektif_nama', 'detektif_lencana']);
@@ -36,6 +60,11 @@ class CaseController extends Controller
         return redirect()->route('login');
     }
 
+    /**
+     * Menampilkan daftar semua kasus beserta status selesai/terkunci.
+     *
+     * @return \Illuminate\Contracts\View\View View `cases.index` dengan variabel `$cases`.
+     */
     public function index()
     {
         $solvedNos = Progres::daftar();
@@ -60,6 +89,15 @@ class CaseController extends Controller
         return view('cases.index', compact('cases'));
     }
 
+    /**
+     * Menampilkan halaman bermain untuk satu kasus.
+     * Jika kasus prasyarat (`after`) belum selesai, pemain dikembalikan ke daftar kasus.
+     *
+     * @param  int|string  $id  Nomor kasus.
+     * @return \Illuminate\Contracts\View\View|\Illuminate\Http\RedirectResponse
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException Jika level tidak ditemukan.
+     */
     public function show($id)
     {
         $no = (int) $id;
@@ -83,6 +121,14 @@ class CaseController extends Controller
         ]);
     }
 
+    /**
+     * Menampilkan daftar tersangka untuk satu kasus.
+     *
+     * @param  int|string  $id  Nomor kasus.
+     * @return \Illuminate\Contracts\View\View
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException Jika level tidak ada atau tidak punya tersangka.
+     */
     public function suspects($id)
     {
         $no = (int) $id;
@@ -96,7 +142,16 @@ class CaseController extends Controller
         ]);
     }
 
-    
+    /**
+     * Memproses tebakan pelaku. Jika benar, kasus dicatat selesai
+     * dan achievement diberikan (bila pemain login).
+     *
+     * @param  \Illuminate\Http\Request  $request  Berisi `pelaku` (id tersangka).
+     * @param  int|string  $id                     Nomor kasus.
+     * @return \Illuminate\Http\RedirectResponse   Dengan flash `success` atau `salah`.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException Jika level tidak ada atau tidak punya tersangka.
+     */
     public function guess(Request $request, $id)
     {
         $no = (int) $id;
@@ -142,8 +197,14 @@ class CaseController extends Controller
         );
     }
 
-
-    
+    /**
+     * Menandai kasus selesai secara langsung (endpoint JSON).
+     *
+     * @param  int|string  $id  Nomor kasus.
+     * @return \Illuminate\Http\JsonResponse  `status`, `daftar` (kasus selesai), dan `message`.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException Jika level tidak ditemukan.
+     */
     public function solve($id)
     {
         $no = (int) $id;
@@ -168,7 +229,14 @@ class CaseController extends Controller
         ]);
     }
 
-
+    /**
+     * Mereset progres satu kasus (menghapusnya dari daftar selesai).
+     *
+     * @param  int|string  $id  Nomor kasus.
+     * @return \Illuminate\Http\RedirectResponse Redirect ke halaman tersangka.
+     *
+     * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException Jika level tidak ditemukan.
+     */
     public function resetCase($id)
     {
         $no = (int) $id;
@@ -179,6 +247,13 @@ class CaseController extends Controller
         return redirect()->route('cases.suspects', $no);
     }
 
+    /**
+     * Menghapus emoji dan simbol dekoratif dari sebuah teks,
+     * lalu merapikan spasi berlebih.
+     *
+     * @param  string  $text  Teks asli.
+     * @return string         Teks tanpa emoji.
+     */
     private function bersihkanEmojiTeks(string $text): string
     {
         $clean = preg_replace('/[\x{1F000}-\x{1FFFF}\x{2600}-\x{27BF}\x{FE00}-\x{FE0F}\x{200D}\x{20E3}]+/u', '', $text);
@@ -186,6 +261,13 @@ class CaseController extends Controller
         return trim((string) preg_replace('/\s+/', ' ', (string) $clean));
     }
 
+    /**
+     * Membersihkan emoji dari label/nama/judul titik investigasi pada data level,
+     * serta mengosongkan field `icon` dan `emoji`.
+     *
+     * @param  array<string, mixed>  $level  Data level asli.
+     * @return array<string, mixed>          Data level yang sudah dibersihkan.
+     */
     private function bersihkanEmojiLevel(array $level): array
     {
         foreach (['spots', 'hotspots', 'items', 'targets', 'clues', 'points', 'objects'] as $key) {
@@ -215,11 +297,23 @@ class CaseController extends Controller
         return $level;
     }
 
+    /**
+     * Mengubah nomor kasus menjadi string dua digit (mis. 1 menjadi "01").
+     *
+     * @param  int|string  $no  Nomor kasus.
+     * @return string
+     */
     private function nomorKasus(int|string $no): string
     {
         return str_pad((string) (int) $no, 2, '0', STR_PAD_LEFT);
     }
 
+    /**
+     * Memuat data satu level dari `resources/levels/{no}.php`.
+     *
+     * @param  int  $no  Nomor level.
+     * @return array<string, mixed>|null  Data level, atau null jika tidak valid/tidak ada.
+     */
     private function muatLevel(int $no): ?array
     {
         if ($no < 1) {
@@ -231,6 +325,11 @@ class CaseController extends Controller
         return is_file($file) ? require $file : null;
     }
 
+    /**
+     * Memuat semua level dari `resources/levels/*.php`, diurutkan berdasarkan nomor.
+     *
+     * @return array<int, array<string, mixed>>  Data level dengan nomor level sebagai key.
+     */
     private function semuaLevel(): array
     {
         $levels = [];

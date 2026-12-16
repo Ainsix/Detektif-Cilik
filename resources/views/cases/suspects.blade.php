@@ -1,8 +1,25 @@
+{{--
+    |--------------------------------------------------------------------------
+    | View: cases.suspects
+    |--------------------------------------------------------------------------
+    | Halaman memilih tersangka. Kiri: berkas pilihan tersangka / hasil kasus
+    | terpecahkan. Kanan: Buku Catatan Bukti yang dibaca dari sessionStorage.
+    |
+    | Variabel dari controller:
+    |   @var int   $id       Nomor kasus
+    |   @var array $level    Data level (title, suspects, suspect_heading,
+    |                        suspect_intro, win[text, lesson])
+    |   @var bool  $isSolved Status kasus sudah selesai di server
+    |
+    | Struktur tiap item $level['suspects']:
+    |   id, name, role, photo, note, wrong, win (true untuk pelaku)
+--}}
 @extends('layouts.app')
 
 @section('title', 'Pilih Tersangka - ' . ($level['title'] ?? 'Misi'))
 
 @section('content')
+    {{-- Nomor kasus, data pelaku sebenarnya, dan status selesai dari server --}}
     @php
         $caseId = $id ?? ($level['id'] ?? (request()->route('id') ?? 2));
         $culprit = collect($level['suspects'] ?? [])->firstWhere('win', true);
@@ -13,11 +30,14 @@
         <div class="sp-layout">
             {{-- KOLOM KIRI: Berkas Pemilihan Tersangka / Hasil Terpecahkan --}}
             <article class="ks-paper">
+
+                {{-- Header berkas: nomor kasus dan label --}}
                 <div class="ks-top">
                     <span class="ks-no">KASUS #{{ str_pad($caseId, 2, '0', STR_PAD_LEFT) }}</span>
                     <span class="ks-level">BERKAS TERSANGKA</span>
                 </div>
 
+                {{-- Stempel TERPECAHKAN (tampil jika kasus sudah selesai) --}}
                 <span id="spStamp" class="ks-stamp" style="{{ $solvedServer ? 'display:inline-block;' : 'display:none;' }}">
                     TERPECAHKAN
                 </span>
@@ -27,12 +47,16 @@
                     {{ $level['suspect_intro'] ?? 'Cocokkan seluruh bukti di Buku Catatan sebelah kanan dengan profil masing-masing tersangka, lalu tentukan pelakunya.' }}
                 </p>
 
+                {{-- Pesan salah tebak (diisi lewat JavaScript) --}}
                 <div id="spSalah" class="ks-msg ks-salah" style="display:none;"></div>
 
-                {{-- Kotak Hasil Terpecahkan --}}
+                {{-- Kotak Hasil Terpecahkan: kartu pelaku + penjelasan + pelajaran --}}
                 <div id="spBenar" class="sp-solved-wrap" style="{{ $solvedServer ? 'display:grid;' : 'display:none;' }}">
+
+                    {{-- Kartu pelaku --}}
                     <div class="sp-culprit-box">
                         <div class="sp-culprit-photo">
+                            {{-- Jika foto gagal dimuat, tampilkan ikon cadangan --}}
                             <img id="spWinnerPhoto"
                                 src="{{ $culprit ? asset($culprit['photo']) : '' }}"
                                 alt="{{ $culprit['name'] ?? 'Pelaku' }}"
@@ -46,6 +70,7 @@
                         <small id="spWinnerRole" class="sp-culprit-role">{{ $culprit['role'] ?? '' }}</small>
                     </div>
 
+                    {{-- Penjelasan kemenangan dan Pelajaran Detektif --}}
                     <div class="ks-msg ks-benar sp-green-box">
                         <div class="sp-win-header">
                             <img src="{{ asset('images/centang.jpg') }}" alt="" class="px-icon-check js-transparent-icon">
@@ -73,12 +98,13 @@
                     </button>
                 </form>
 
-                {{-- Form Memilih Tersangka --}}
+                {{-- Form Memilih Tersangka (disembunyikan jika kasus sudah selesai) --}}
                 <form id="spForm" style="{{ $solvedServer ? 'display:none;' : '' }}">
                     <h3>Pilih Satu Tersangka:</h3>
 
                     <div class="sp-grid">
                         @foreach ($level['suspects'] ?? [] as $suspect)
+                            {{-- Kartu tersangka; atribut data-* dipakai JavaScript untuk memeriksa tebakan --}}
                             <label class="ks-opsi sp-card" id="card-{{ $suspect['id'] }}">
                                 <div class="sp-photo">
                                     <img src="{{ asset($suspect['photo']) }}" alt="{{ $suspect['name'] }}"
@@ -90,6 +116,7 @@
 
                                 <div class="sp-info">
                                     <div class="sp-head">
+                                        {{-- data-win: '1' jika pelaku sebenarnya; data-wrong: pesan jika salah --}}
                                         <input type="radio" name="pelaku" value="{{ $suspect['id'] }}"
                                             data-name="{{ $suspect['name'] }}"
                                             data-role="{{ $suspect['role'] ?? '' }}"
@@ -123,7 +150,7 @@
                 </div>
             </article>
 
-            {{-- KOLOM KANAN: Buku Catatan Bukti --}}
+            {{-- KOLOM KANAN: Buku Catatan Bukti (diisi dari sessionStorage) --}}
             <aside class="sp-notes">
                 <div>
                     <h2 class="sp-notes-title">
@@ -145,6 +172,7 @@
     </div>
 
     <style>
+        /* Ikon pixel-art */
         .px-icon {
             display: inline-block;
             width: 26px;
@@ -180,6 +208,7 @@
             margin-top: 2px;
         }
 
+        /* Tata letak halaman */
         .ks-wrap {
             max-width: 1220px;
             margin: 0 auto;
@@ -194,6 +223,7 @@
             align-items: start;
         }
 
+        /* Kertas berkas (kolom kiri) */
         .ks-paper {
             padding: 34px;
             color: #1a1a1a;
@@ -251,6 +281,7 @@
             margin: 0 0 12px;
         }
 
+        /* Kotak hasil terpecahkan */
         .sp-solved-wrap {
             display: grid;
             grid-template-columns: 185px 1fr;
@@ -332,6 +363,7 @@
             font-size: .88rem;
         }
 
+        /* Tombol reset */
         .sp-reset-wrap {
             display: flex;
             justify-content: flex-end;
@@ -364,6 +396,7 @@
             transform: translateY(-1px);
         }
 
+        /* Kartu tersangka */
         .sp-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -441,6 +474,7 @@
             color: #3f3a32;
         }
 
+        /* Tombol tebak pelaku */
         .ks-btn {
             display: inline-flex;
             align-items: center;
@@ -464,6 +498,7 @@
             background: #332720;
         }
 
+        /* Pesan benar / salah */
         .ks-msg {
             padding: 12px 16px;
             border-radius: 4px;
@@ -483,6 +518,7 @@
             color: #1f5a22;
         }
 
+        /* Navigasi bawah */
         .sp-links {
             display: flex;
             justify-content: space-between;
@@ -528,6 +564,7 @@
             border-color: #7c2d12;
         }
 
+        /* Buku Catatan Bukti (kolom kanan) */
         .sp-notes {
             position: sticky;
             top: 24px;
@@ -599,6 +636,7 @@
             color: #ffffff;
         }
 
+        /* Responsif */
         @media (max-width: 960px) {
             .sp-layout {
                 grid-template-columns: 1fr;
@@ -632,11 +670,26 @@
     </style>
 
     <script>
+        /** @type {string} Endpoint POST untuk menandai kasus selesai di server. */
         const SOLVE_URL = @json(route('cases.solve', $caseId));
+
+        /** @type {string} Kunci sessionStorage berisi daftar petunjuk dari halaman TKP. */
         const STORAGE_KEY = 'clues_case_' + @json($caseId);
+
+        /** @type {string} Kunci localStorage berisi data pelaku yang sudah ditebak benar. */
         const SOLVED_KEY = 'solved_case_' + @json($caseId);
+
+        /** @type {boolean} Status selesai menurut server. */
         const SERVER_SOLVED = @json($solvedServer);
 
+        /**
+         * Menghapus latar putih sebuah ikon dengan flood-fill dari tepi gambar,
+         * lalu mengganti `src` dengan PNG transparan. Diabaikan bila gambar
+         * belum siap, sudah dibersihkan, atau canvas gagal dibaca.
+         *
+         * @param {HTMLImageElement} img Elemen ikon yang dibersihkan.
+         * @returns {void}
+         */
         function makeTransparentIcon(img) {
             if (!img.complete || img.naturalWidth === 0 || img.dataset.bgCleaned) return;
             try {
@@ -652,11 +705,17 @@
                 const visited = new Uint8Array(w * h);
                 const stack = [];
 
+                /**
+                 * Cek apakah piksel berwarna putih / hampir putih.
+                 * @param {number} idx Indeks piksel (y * lebar + x).
+                 * @returns {boolean}
+                 */
                 const isBg = (idx) => {
                     const p = idx * 4;
                     return d[p] > 215 && d[p + 1] > 215 && d[p + 2] > 215;
                 };
 
+                // Titik awal: baris atas/bawah dan kolom kiri/kanan
                 for (let x = 0; x < w; x++) {
                     stack.push(x, (h - 1) * w + x);
                 }
@@ -664,6 +723,7 @@
                     stack.push(y * w, y * w + (w - 1));
                 }
 
+                // Flood-fill 4 arah
                 while (stack.length > 0) {
                     const idx = stack.pop();
                     if (visited[idx]) continue;
@@ -685,6 +745,17 @@
             } catch (e) {}
         }
 
+        /**
+         * Mengubah tampilan ke mode "kasus terpecahkan": menyembunyikan form
+         * dan pesan salah, menampilkan stempel, kartu pelaku, dan tombol reset.
+         *
+         * @param {Object|null} [winnerData=null] Data pelaku untuk mengisi kartu hasil.
+         *        Jika null, tampilan memakai data bawaan dari server.
+         * @param {string} [winnerData.name] Nama pelaku.
+         * @param {string} [winnerData.role] Peran pelaku.
+         * @param {string} [winnerData.photo] URL foto pelaku.
+         * @returns {void}
+         */
         function showSolvedUI(winnerData = null) {
             const salahBox = document.getElementById('spSalah');
             const benarBox = document.getElementById('spBenar');
@@ -711,11 +782,13 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            // Transparankan semua ikon bertanda .js-transparent-icon
             document.querySelectorAll('.js-transparent-icon').forEach((img) => {
                 if (img.complete) makeTransparentIcon(img);
                 else img.addEventListener('load', () => makeTransparentIcon(img), { once: true });
             });
 
+            // Muat petunjuk dari sessionStorage ke Buku Catatan
             const listEl = document.getElementById('spNotesList');
             const savedClues = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
 
@@ -728,6 +801,7 @@
                 });
             }
 
+            // Sinkronkan tampilan dengan status server
             if (SERVER_SOLVED) {
                 const savedSolved = JSON.parse(localStorage.getItem(SOLVED_KEY) || 'null');
                 showSolvedUI(savedSolved);
@@ -735,6 +809,7 @@
                 localStorage.removeItem(SOLVED_KEY);
             }
 
+            // Konfirmasi reset, lalu bersihkan data lokal sebelum form dikirim
             const resetForm = document.getElementById('spResetForm');
             if (resetForm) {
                 resetForm.addEventListener('submit', (e) => {
@@ -748,6 +823,14 @@
             }
         });
 
+        /**
+         * Menangani tebakan pelaku. Jika benar, simpan data ke localStorage,
+         * tampilkan UI terpecahkan, dan kirim POST ke server untuk mencatat
+         * progres. Jika salah, tampilkan pesan `data-wrong` dari tersangka.
+         *
+         * @param {SubmitEvent} e
+         * @returns {void}
+         */
         document.getElementById('spForm').addEventListener('submit', (e) => {
             e.preventDefault();
             const picked = document.querySelector('input[name="pelaku"]:checked');
@@ -767,6 +850,7 @@
                 localStorage.setItem(SOLVED_KEY, JSON.stringify(winnerData));
                 showSolvedUI(winnerData);
 
+                // Catat ke server (kegagalan jaringan diabaikan)
                 fetch(SOLVE_URL, {
                     method: 'POST',
                     headers: {

@@ -1,3 +1,16 @@
+{{--
+    |--------------------------------------------------------------------------
+    | View: cases.play
+    |--------------------------------------------------------------------------
+    | Halaman bermain satu misi detektif. Pemain menyeret benda dari Tas Bukti
+    | ke titik zona pada gambar TKP untuk menemukan petunjuk.
+    |
+    | Variabel dari controller:
+    |   @var int   $id       Nomor kasus
+    |   @var array $level    Data level (title, intro, bg_image, props, zones,
+    |                        items, rules, hints, fallback, banner_top/bottom)
+    |   @var bool  $isSolved Status kasus sudah selesai atau belum
+--}}
 @extends('layouts.app')
 
 @section('hideNavbar', true)
@@ -14,6 +27,7 @@
         color: #f3f4f6;
     }
 
+    /* Header: tombol kembali, judul, tombol petunjuk */
     .dc-head {
         display: flex;
         justify-content: space-between;
@@ -62,6 +76,7 @@
         flex-shrink: 0;
     }
 
+    /* Teks pengantar misi */
     .dc-intro {
         margin: 0 0 20px;
         padding: 12px 16px;
@@ -73,6 +88,7 @@
         line-height: 1.55;
     }
 
+    /* Grid utama: panggung TKP (kiri) + buku catatan (kanan) */
     .dc-grid {
         display: grid;
         grid-template-columns: 1fr 310px;
@@ -80,6 +96,7 @@
         align-items: stretch;
     }
 
+    /* Panggung TKP */
     .dc-stage {
         position: relative;
         aspect-ratio: 16 / 10;
@@ -110,6 +127,7 @@
         z-index: 1;
     }
 
+    /* Banner miring di pojok kiri atas */
     .dc-banner {
         position: absolute;
         left: 2.2%;
@@ -401,11 +419,14 @@
     }
 </style>
 
+{{-- Tentukan nomor kasus: prioritas $id, lalu $level['id'], lalu parameter route --}}
 @php
     $caseId = $id ?? $level['id'] ?? request()->route('id');
 @endphp
 
 <div class="dc-play">
+
+    {{-- Header: tombol kembali, judul misi, dan tombol petunjuk --}}
     <div class="dc-head">
         <div>
             <a class="dc-back" href="{{ route('cases.index') }}">← Kembali ke Berkas Misi</a>
@@ -417,18 +438,25 @@
         </button>
     </div>
 
+    {{-- Pengantar cerita misi --}}
     <p class="dc-intro">{{ $level['intro'] }}</p>
 
     {{-- Grid Atas: Gambar TKP (Kiri) + Buku Catatan (Kanan) --}}
     <div class="dc-grid">
+
+        {{-- Panggung TKP: latar, banner, properti, dan zona interaksi --}}
         <div id="dcStage" class="dc-stage" data-case="{{ $caseId }}">
+
+            {{-- Gambar latar TKP --}}
             <img src="{{ asset($level['bg_image'] ?? 'images/kelas.jpg') }}" alt="{{ $level['title'] }}" class="tkp-bg" draggable="false">
 
+            {{-- Banner judul misi --}}
             <div class="dc-banner" aria-hidden="true">
                 <span class="dc-banner-y">{{ $level['banner_top'] ?? 'SELIDIKI' }}</span>
                 <span class="dc-banner-b">{{ $level['banner_bottom'] ?? 'MISI 02' }}</span>
             </div>
 
+            {{-- Properti dekoratif (posisi dan lebar dalam persen) --}}
             @foreach ($level['props'] ?? [] as $prop)
                 <img
                     src="{{ asset($prop['image']) }}"
@@ -440,6 +468,7 @@
                 >
             @endforeach
 
+            {{-- Zona interaksi: target drop untuk benda dari Tas Bukti --}}
             @foreach ($level['zones'] ?? [] as $zone)
                 <div class="dc-zone" data-zone="{{ $zone['id'] }}">
                     @if (!empty($zone['icon']))
@@ -450,9 +479,11 @@
             @endforeach
         </div>
 
+        {{-- Buku Catatan Bukti: daftar petunjuk yang sudah ditemukan --}}
         <aside class="dc-notes">
             <div>
                 <h2>
+                    {{-- Ikon memakai fallback ke nama file tanpa spasi jika gambar utama gagal dimuat --}}
                     <img
                         src="{{ asset('images/' . rawurlencode('buku bukti.jpg')) }}"
                         onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='{{ asset('images/bukubukti.jpg') }}';}"
@@ -468,6 +499,7 @@
                 </ul>
             </div>
 
+            {{-- Tautan ke halaman pemilihan tersangka --}}
             <a href="{{ route('cases.suspects', $caseId) }}" class="dc-suspect-link">
                 <img src="{{ asset('images/periksa.jpg') }}" alt="Periksa" class="dc-suspect-icon js-remove-white" draggable="false">
                 <span>PERIKSA &amp; PILIH TERSANGKA →</span>
@@ -475,9 +507,10 @@
         </aside>
     </div>
 
+    {{-- Kotak dialog detektif (diisi lewat JavaScript, tersembunyi saat kosong) --}}
     <div id="dcSay" class="dc-say" role="status" aria-live="polite"></div>
 
-    {{-- Tas Bukti (Bawah Penuh) --}}
+    {{-- Tas Bukti (Bawah Penuh): benda yang bisa diseret ke zona --}}
     <section class="dc-tray">
         <h2 class="dc-tray-title">
             <img src="{{ asset('images/tasbukti.jpg') }}" alt="Tas Bukti" class="dc-tray-icon js-remove-white" draggable="false">
@@ -485,8 +518,10 @@
         </h2>
         <div id="dcBag" class="dc-bag">
             @foreach ($level['items'] ?? [] as $item)
+                {{-- Item dengan 'hidden' baru muncul setelah di-spawn oleh sebuah rule --}}
                 <div class="dc-bag-item {{ !empty($item['hidden']) ? 'hide' : '' }}" data-item="{{ $item['id'] }}">
                     @if (!empty($item['image']))
+                        {{-- Jika gambar gagal dimuat, tampilkan ikon teks sebagai cadangan --}}
                         <img
                             src="{{ asset($item['image']) }}"
                             alt="{{ $item['label'] }}"
@@ -503,16 +538,36 @@
             @endforeach
         </div>
     </section>
+
+    {{-- Slot iklan --}}
     @include('partials.iklan')
 </div>
 
 <script>
+    /**
+     * Data level lengkap dari server (title, zones, items, rules, hints, fallback).
+     * @type {Object}
+     */
     window.LEVEL = @json($level);
+
+    /** @type {string} Kunci sessionStorage untuk menyimpan petunjuk per kasus. */
     const STORAGE_KEY = 'clues_case_' + @json($caseId);
+
+    /** @type {string} URL ikon lampu untuk kotak petunjuk. */
     const LAMPU_ICON_URL = @json(asset('images/lampu.jpg'));
 
+    /**
+     * Menghapus latar putih dari sebuah gambar dengan flood-fill dari tepi,
+     * lalu mengganti `src` gambar dengan versi PNG transparan.
+     * Hanya piksel putih/abu terang yang terhubung ke tepi yang dihapus.
+     *
+     * @param {HTMLImageElement} imgEl Elemen gambar yang akan dibersihkan.
+     * @returns {void}
+     */
     function stripWhiteBackground(imgEl) {
         if (imgEl.dataset.cleaned) return;
+
+        /** Menjalankan proses pembersihan setelah gambar siap. */
         const apply = () => {
             if (!imgEl.naturalWidth || imgEl.dataset.cleaned) return;
             imgEl.dataset.cleaned = '1';
@@ -530,6 +585,7 @@
             const visited = new Uint8Array(w * h);
             const stack = [];
 
+            // Hapus bingkai tepi gambar
             const borderMargin = Math.max(4, Math.round(Math.min(w, h) * 0.055));
             for (let y = 0; y < h; y++) {
                 for (let x = 0; x < w; x++) {
@@ -541,6 +597,11 @@
                 }
             }
 
+            /**
+             * Cek apakah piksel termasuk latar (putih / abu sangat terang).
+             * @param {number} idx Indeks piksel (y * lebar + x).
+             * @returns {boolean}
+             */
             const isBg = (idx) => {
                 const p = idx * 4;
                 const r = data[p], g = data[p + 1], b = data[p + 2];
@@ -549,12 +610,14 @@
                 return min > 215 && (max - min) < 32;
             };
 
+            // Titik awal flood-fill: sisi atas dan bawah
             for (let x = borderMargin; x < w - borderMargin; x++) {
                 const topIdx = borderMargin * w + x;
                 const botIdx = (h - 1 - borderMargin) * w + x;
                 if (isBg(topIdx) && !visited[topIdx]) { stack.push(topIdx); visited[topIdx] = 1; }
                 if (isBg(botIdx) && !visited[botIdx]) { stack.push(botIdx); visited[botIdx] = 1; }
             }
+            // Titik awal flood-fill: sisi kiri dan kanan
             for (let y = borderMargin; y < h - borderMargin; y++) {
                 const leftIdx = y * w + borderMargin;
                 const rightIdx = y * w + (w - 1 - borderMargin);
@@ -562,6 +625,7 @@
                 if (isBg(rightIdx) && !visited[rightIdx]) { stack.push(rightIdx); visited[rightIdx] = 1; }
             }
 
+            // Flood-fill 4 arah: jadikan piksel latar transparan
             while (stack.length > 0) {
                 const curr = stack.pop();
                 data[curr * 4 + 3] = 0;
@@ -583,6 +647,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
+        // Bersihkan latar putih semua gambar bertanda .js-remove-white
         document.querySelectorAll('.js-remove-white').forEach(stripWhiteBackground);
 
         const level = window.LEVEL;
@@ -590,9 +655,20 @@
         const notesEl = document.getElementById('dcNotes');
         const sayEl = document.getElementById('dcSay');
         const hintBtn = document.getElementById('dcHint');
+
+        /** @type {Set<string>} ID petunjuk yang sudah ditemukan. */
         const foundClues = new Set();
+
+        /** @type {number} Penunjuk urutan petunjuk berikutnya. */
         let hintIndex = 0;
 
+        /**
+         * Menampilkan teks pada kotak dialog detektif.
+         *
+         * @param {string} text Teks yang ditampilkan (kosong = kosongkan kotak).
+         * @param {boolean} [withLamp=false] Tampilkan ikon lampu di depan teks.
+         * @returns {void}
+         */
         function say(text, withLamp = false) {
             sayEl.innerHTML = '';
             if (!text) return;
@@ -609,6 +685,16 @@
             sayEl.appendChild(span);
         }
 
+        /**
+         * Menambahkan petunjuk ke Buku Catatan dan (opsional) menyimpannya
+         * ke sessionStorage. Petunjuk yang sudah ada diabaikan.
+         *
+         * @param {Object} clue Data petunjuk.
+         * @param {string} clue.id ID unik petunjuk.
+         * @param {string} clue.text Teks petunjuk.
+         * @param {boolean} [save=true] Simpan ke sessionStorage atau tidak.
+         * @returns {void}
+         */
         function addClue(clue, save = true) {
             if (!clue || foundClues.has(clue.id)) return;
             foundClues.add(clue.id);
@@ -628,12 +714,24 @@
             }
         }
 
+        // Pulihkan petunjuk yang tersimpan dari sesi sebelumnya
         JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]').forEach(c => addClue(c, false));
 
+        /**
+         * Memproses benda yang dilepas pada sebuah zona.
+         * Mencocokkan pasangan item + zona dengan `level.rules`, memeriksa
+         * syarat (`requires`), lalu memberi petunjuk, memunculkan item
+         * tersembunyi (`spawn`), dan menampilkan dialog (`say`).
+         *
+         * @param {string} itemId ID benda yang dilepas.
+         * @param {HTMLElement} zoneEl Elemen zona tujuan.
+         * @returns {void}
+         */
         function handleDrop(itemId, zoneEl) {
             const zoneId = zoneEl.dataset.zone;
             const rule = (level.rules || []).find(r => r.item === itemId && r.zone === zoneId);
 
+            // Tidak ada aturan cocok: getarkan zona dan tampilkan komentar acak
             if (!rule) {
                 zoneEl.classList.add('shake');
                 setTimeout(() => zoneEl.classList.remove('shake'), 400);
@@ -642,6 +740,7 @@
                 return;
             }
 
+            // Syarat petunjuk sebelumnya belum terpenuhi
             if (rule.requires && !rule.requires.every(req => foundClues.has(req))) {
                 zoneEl.classList.add('shake');
                 setTimeout(() => zoneEl.classList.remove('shake'), 400);
@@ -651,6 +750,7 @@
 
             if (rule.clue) addClue(rule.clue);
 
+            // Munculkan benda tersembunyi di Tas Bukti
             if (rule.spawn) {
                 const hiddenEl = document.querySelector(`.dc-bag-item[data-item="${rule.spawn}"]`);
                 if (hiddenEl) hiddenEl.classList.remove('hide');
@@ -659,18 +759,27 @@
             if (rule.say) say(rule.say);
         }
 
+        // Seret-dan-lepas benda dari Tas Bukti memakai Pointer Events
         document.querySelectorAll('.dc-bag-item').forEach(item => {
             item.addEventListener('pointerdown', e => {
                 e.preventDefault();
                 const itemId = item.dataset.item;
+
+                // Buat "ghost" yang mengikuti kursor/jari
                 const ghost = item.cloneNode(true);
                 ghost.classList.add('dc-ghost');
                 ghost.style.width = item.offsetWidth + 'px';
                 document.body.appendChild(ghost);
                 item.classList.add('is-drag');
 
+                // Tampilkan semua zona saat drag dimulai
                 if (stageEl) stageEl.classList.add('dragging-active');
 
+                /**
+                 * Memindahkan ghost mengikuti pointer dan menyorot zona di bawahnya.
+                 * @param {PointerEvent} ev
+                 * @returns {void}
+                 */
                 const moveGhost = (ev) => {
                     ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + 'px';
                     ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + 'px';
@@ -682,6 +791,12 @@
 
                 moveGhost(e);
 
+                /**
+                 * Menyelesaikan drag: bersihkan ghost, lalu proses drop jika
+                 * pointer dilepas di atas sebuah zona.
+                 * @param {PointerEvent} ev
+                 * @returns {void}
+                 */
                 const onUp = (ev) => {
                     window.removeEventListener('pointermove', moveGhost);
                     window.removeEventListener('pointerup', onUp);
@@ -701,6 +816,7 @@
             });
         });
 
+        // Tombol Petunjuk: tampilkan petunjuk berikutnya secara bergilir
         if (hintBtn) {
             hintBtn.addEventListener('click', () => {
                 const hints = level.hints || [];
